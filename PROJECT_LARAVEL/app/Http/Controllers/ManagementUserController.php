@@ -6,10 +6,18 @@ use Illuminate\Http\Request;
 
 class ManagementUserController extends Controller
 {
-    public function index() {
-        return "Method ini nantinya akan digunakan untuk mengambil semua data user";
-    }
+    // ACARA 6
+   public function index()
+{
+    $nama = "izhaa";
+    $pelajaran = ["Algoritma & Pemrograman", "kalkulus", "Pemrograman Web"];
 
+    return view('home', compact('nama', 'pelajaran'));
+}
+
+    
+
+    // ACARA 4-5
     public function create() {
         return "Method ini nantinya akan digunakan untuk menampilkan form untuk menambah data user";
     }

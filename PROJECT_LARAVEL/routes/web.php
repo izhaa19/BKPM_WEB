@@ -63,3 +63,7 @@ Route::get('user/id/{id}', function ($id) {
 
 //ACARA 4-5
 Route::resource('user', ManagementUserController::class);
+
+/// ACARA 6
+// Diarahkan ke Controller agar variabel $nama dan $pelajaran terisi
+Route::get("/home", [ManagementUserController::class, 'index']);
