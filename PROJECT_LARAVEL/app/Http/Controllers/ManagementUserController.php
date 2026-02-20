@@ -12,7 +12,7 @@ class ManagementUserController extends Controller
     $nama = "izhaa";
     $pelajaran = ["Algoritma & Pemrograman", "Workshop Mobile", "Pemrograman Web"];
 
-    return view('home', compact('nama', 'pelajaran'));
+    return view('tugas_lama', compact('nama', 'pelajaran'));
 }
 
     

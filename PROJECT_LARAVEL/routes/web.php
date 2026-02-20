@@ -2,8 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ManagementUserController;
+use App\Http\Controllers\Frontend\HomeController;
 
-//ACARA 3
+///ACARA 3
 // 1. Route Bawaan: localhost:8000
 Route::get('/', function () {
     return view('welcome');
@@ -61,9 +62,12 @@ Route::get('user/id/{id}', function ($id) {
     return "User ID: ".$id;
 })->where('id', '[0-9]+');
 
-//ACARA 4-5
+///ACARA 4-5
 Route::resource('user', ManagementUserController::class);
 
 /// ACARA 6
 // Diarahkan ke Controller agar variabel $nama dan $pelajaran terisi
-Route::get("/home", [ManagementUserController::class, 'index']);
+//Route::get("/home", [ManagementUserController::class, 'index']);
+
+/// ACARA 7
+Route::get('/home', [HomeController::class, 'index']);
