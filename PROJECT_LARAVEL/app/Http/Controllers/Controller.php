@@ -11,7 +11,4 @@ class Controller extends BaseController
 {
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 }
-
-use App\Http\Controllers\UserController;
-
-Route::get('/user', [UserController::class, 'index']);
+// JANGAN ADA KODE ROUTE DI BAWAH SINI!

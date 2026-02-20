@@ -1,7 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ManagementUserController;
 
+//ACARA 3
 // 1. Route Bawaan: localhost:8000
 Route::get('/', function () {
     return view('welcome');
@@ -19,10 +21,11 @@ Route::get('user/nama/{name?}', function ($name = 'John') {
 });
 
 // 3. Route Parameter (Hal 24)
+// MENAMBAHKAN REGEX:where('id', '[0-9]+') agar tidak bentrok dengan rute 'user/create'
 // localhost:8000/user/12345
 Route::get('user/{id}', function ($id) {
     return 'User '.$id;
-});
+})->where('id', '[0-9]+');
 
 // 4. Menentukan Lebih Dari Satu Parameter (Hal 24)
 // localhost:8000/posts/01/comments/10
@@ -57,3 +60,6 @@ Route::get('user/profile/{name}', function ($name) {
 Route::get('user/id/{id}', function ($id) {
     return "User ID: ".$id;
 })->where('id', '[0-9]+');
+
+//ACARA 4-5
+Route::resource('user', ManagementUserController::class);
