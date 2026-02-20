@@ -2,22 +2,58 @@
 
 use Illuminate\Support\Facades\Route;
 
-
+// 1. Route Bawaan: localhost:8000
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Contoh rute dasar untuk menampilkan teks
+// 2. Dasar Routing (Hal 23)
+// localhost:8000/hello
 Route::get('/hello', function () {
     return 'Hello World';
 });
 
-// Mengambil parameter ID dari URL
+// localhost:8000/user/nama (maka muncul John)
+Route::get('user/nama/{name?}', function ($name = 'John') {
+    return $name;
+});
+
+// 3. Route Parameter (Hal 24)
+// localhost:8000/user/12345
 Route::get('user/{id}', function ($id) {
     return 'User '.$id;
 });
 
-// Menentukan lebih dari satu parameter
+// 4. Menentukan Lebih Dari Satu Parameter (Hal 24)
+// localhost:8000/posts/01/comments/10
 Route::get('posts/{post}/comments/{comment}', function ($postId, $commentId) {
     return "Post ID: " . $postId . ", Comment ID: " . $commentId;
 });
+
+// 5. Parameter Opsional (Hal 25)
+// localhost:8000/nama/izha (maka muncul izha)
+Route::get('nama/{name?}', function ($name = null) {
+    return $name;
+});
+
+// 6. Route Redirect & View ( Hal 25)
+// localhost:8000/here (otomatis pindah ke /there)
+Route::redirect('/here', '/there');
+
+Route::get('/there', function () {
+    return 'Halaman Tujuan Redirect';
+});
+
+// localhost:8000/welcome_laravel (langsung menampilkan view welcome)
+Route::view('/welcome_laravel', 'welcome');
+
+// 7. Regular Expression Constraints (Hal 26)
+// localhost:8000/user/profile/izhaa (Berhasil karena huruf dan gagal kalau diisi angka)
+Route::get('user/profile/{name}', function ($name) {
+    return "Profil Nama: ".$name;
+})->where('name', '[A-Za-z]+');
+
+// localhost:8000/user/id/100 (Berhasil karena angka dan gagal kalau diisi huruf)
+Route::get('user/id/{id}', function ($id) {
+    return "User ID: ".$id;
+})->where('id', '[0-9]+');
