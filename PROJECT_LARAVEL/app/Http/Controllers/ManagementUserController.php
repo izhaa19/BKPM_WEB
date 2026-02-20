@@ -10,7 +10,7 @@ class ManagementUserController extends Controller
    public function index()
 {
     $nama = "izhaa";
-    $pelajaran = ["Algoritma & Pemrograman", "kalkulus", "Pemrograman Web"];
+    $pelajaran = ["Algoritma & Pemrograman", "Workshop Mobile", "Pemrograman Web"];
 
     return view('home', compact('nama', 'pelajaran'));
 }
