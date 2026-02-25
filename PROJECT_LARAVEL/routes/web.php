@@ -1,10 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ManagementUserController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Backend\DashboardController;
+use App\Http\Controllers\DetailProfileController;
 
-///ACARA 3
+/// ACARA 3
 // 1. Route Bawaan: localhost:8000
 Route::get('/', function () {
     return view('welcome');
@@ -43,7 +46,6 @@ Route::get('nama/{name?}', function ($name = null) {
 // 6. Route Redirect & View ( Hal 25)
 // localhost:8000/here (otomatis pindah ke /there)
 Route::redirect('/here', '/there');
-
 Route::get('/there', function () {
     return 'Halaman Tujuan Redirect';
 });
@@ -62,12 +64,81 @@ Route::get('user/id/{id}', function ($id) {
     return "User ID: ".$id;
 })->where('id', '[0-9]+');
 
-///ACARA 4-5
-Route::resource('user', ManagementUserController::class);
+
+// ACARA 4
+Route::get('/test-redirect', function() {
+    return redirect()->route('profil');
+});
+
+//Percobaan
+Route::get('/dashboard', function () {
+    return "Halaman Dashboard";
+})->name('dashboard');
+Route::get('/test', function () {
+    return view('test');
+});
+// Memeriksa Route Saat Ini
+// request()->routeIs('dashboard');
+
+//Middleware pada Route
+Route::get('/admin', function () {
+    return "Halaman Admin";
+})->middleware('auth');
+
+//Namespace pada Route
+Route::namespace('Admin')->group(function () {
+    Route::get('/admin/dashboard', 'DashboardController@index');
+});
+
+//Subdomain Routing
+Route::domain('admin.localhost')->group(function () {
+    Route::get('/dashboard', function () {
+        return "Dashboard Subdomain Admin";
+    });
+});
+
+//Route Prefixes
+Route::prefix('admin')->group(function () {
+
+    Route::get('/dashboard', function () {
+        return "Dashboard Admin";
+    });
+
+    Route::get('/user', function () {
+        return "Data User Admin";
+    });
+
+});
+
+//Route Name Prefixes
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+    Route::get('/dashboard', function () {
+        return "Dashboard Admin";
+    })->name('dashboard');
+
+});
+
+
+/// ACARA 5
+Route::resource('management-user', ManagementUserController::class);
+// Route::get('/detail-profile', [DetailProfileController::class, 'index']);
 
 /// ACARA 6
-// Diarahkan ke Controller agar variabel $nama dan $pelajaran terisi
-//Route::get("/home", [ManagementUserController::class, 'index']);
+Route::get('/user', [ManagementUserController::class, 'indexMahasiswa']);
 
 /// ACARA 7
 Route::get('/home', [HomeController::class, 'index']);
+
+/// ACARA 8
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+
+// /// 🔐 ROUTE LOGOUT (TAMBAHAN)
+// Route::post('/logout', function () {
+//     Auth::logout();
+//     request()->session()->invalidate();
+//     request()->session()->regenerateToken();
+//     return redirect('/');
+// })->name('logout');
