@@ -7,6 +7,9 @@ use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\DetailProfileController;
 
+// AUTH ROUTES - Harus di atas agar /login dan /register berfungsi
+Auth::routes();
+
 /// ACARA 3
 // 1. Route Bawaan: localhost:8000
 Route::get('/', function () {
@@ -32,7 +35,7 @@ Route::get('user/{id}', function ($id) {
 })->where('id', '[0-9]+');
 
 // 4. Menentukan Lebih Dari Satu Parameter (Hal 24)
-// localhost:8000/posts/01/comments/10
+// localhost:8000/posts/01/comments/10`
 Route::get('posts/{post}/comments/{comment}', function ($postId, $commentId) {
     return "Post ID: " . $postId . ", Comment ID: " . $commentId;
 });
@@ -65,66 +68,65 @@ Route::get('user/id/{id}', function ($id) {
 })->where('id', '[0-9]+');
 
 
-// ACARA 4
-Route::get('/test-redirect', function() {
-    return redirect()->route('profil');
+
+///ACARA 4
+// ---- 1.Generate URL ke Route Bernama ----
+Route::get('/profile', function () {
+    return 'Halaman Profile';
+})->name('profile');
+Route::get('/test-url', function () {
+    return route('profile');
 });
 
-//Percobaan
-Route::get('/dashboard', function () {
-    return "Halaman Dashboard";
-})->name('dashboard');
-Route::get('/test', function () {
-    return view('test');
-});
-// Memeriksa Route Saat Ini
-// request()->routeIs('dashboard');
+// ---- 2.Memeriksa Rute saat ini ----
+Route::get('/profile', function () {
+    return 'Halaman Profile';
+})->name('profile')->middleware('auth');
 
-//Middleware pada Route
-Route::get('/admin', function () {
-    return "Halaman Admin";
-})->middleware('auth');
+// ----3. Middleware ----
+// Contoh penggunaan middleware group (sesuai modul Acara 12)
+Route::middleware(['web', 'auth'])->group(function () {
 
-//Namespace pada Route
-Route::namespace('Admin')->group(function () {
-    Route::get('/admin/dashboard', 'DashboardController@index');
-});
-
-//Subdomain Routing
-Route::domain('admin.localhost')->group(function () {
-    Route::get('/dashboard', function () {
-        return "Dashboard Subdomain Admin";
-    });
-});
-
-//Route Prefixes
-Route::prefix('admin')->group(function () {
-
-    Route::get('/dashboard', function () {
-        return "Dashboard Admin";
-    });
-
-    Route::get('/user', function () {
-        return "Data User Admin";
+    Route::get('user/profile', function (){
+        return "MASUK KE ROUTE user/profile";
     });
 
 });
 
-//Route Name Prefixes
-Route::prefix('admin')
-    ->name('admin.')
-    ->group(function () {
+// ---- 4. Namespace ----
+//(namespace)alamat folder controller
+Route::namespace('Admin')->group(function(){
+    Route::get('/admin-test', function (){
+        return 'TEST NAMESPACE';
+    });
+});
 
-    Route::get('/dashboard', function () {
-        return "Dashboard Admin";
-    })->name('dashboard');
+// ---- 5. Subdomain Routing ----
+Route::domain('{account}.myapp.test')->group(function () {
+    Route::get('/user/{id}', function ($account, $id) {
+        return "Subdomain: $account | User ID: $id";
+    });
+});
+// ---- 6. Route Prefixes ----
+Route::prefix('admin')->group(function (){
+    Route::get('users', function () {
+        return 'HALAMAN ADMIN USERS';
+        //Matches The "/admin/users" URL
+    });
+});
 
+// ---- 7. Route Name Prefixes ----
+Route::name('admin.')->group(function () {
+    Route::get('users', function () {
+        return "INI ROUTE NOMOR 7 — admin.users";
+        //Route assigned name "admin.users"...
+    });
 });
 
 
 /// ACARA 5
 Route::resource('management-user', ManagementUserController::class);
-// Route::get('/detail-profile', [DetailProfileController::class, 'index']);
+
 
 /// ACARA 6
 Route::get('/user', [ManagementUserController::class, 'indexMahasiswa']);
@@ -132,13 +134,71 @@ Route::get('/user', [ManagementUserController::class, 'indexMahasiswa']);
 /// ACARA 7
 Route::get('/home', [HomeController::class, 'index']);
 
-/// ACARA 8
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+/// ACARA 8 - Backend Dashboard (diproteksi middleware auth)
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index')->middleware('auth');
 
-// /// 🔐 ROUTE LOGOUT (TAMBAHAN)
-// Route::post('/logout', function () {
-//     Auth::logout();
-//     request()->session()->invalidate();
-//     request()->session()->regenerateToken();
-//     return redirect('/');
-// })->name('logout');
+/// ACARA 13 - CRUD Query Builder
+use App\Http\Controllers\Backend\PengalamanKerjaController;
+
+Route::resource('pengalaman_kerja', PengalamanKerjaController::class);
+
+/// ACARA 15 & 16 - CRUD Eloquent Pendidikan
+use App\Http\Controllers\Backend\PendidikanController;
+
+Route::resource('pendidikan', PendidikanController::class);
+
+
+// Contoh middleware group dengan prefix (Acara 12 - Grup Middleware)
+Route::middleware(['auth'])->prefix('admin')->group(function () {
+    Route::get('/users', function () {
+        return 'HALAMAN ADMIN USERS (protected)';
+    });
+});
+
+// Route Logout Sementara (untuk testing)
+Route::get('/logout-now', function() {
+    Auth::logout();
+    return redirect('/login');
+});
+
+/// ACARA 17 - Session dan Request
+use App\Http\Controllers\SessionController;
+use App\Http\Controllers\PegawaiController;
+
+// Session
+Route::get('/session/create', [SessionController::class, 'create']);
+Route::get('/session/show',   [SessionController::class, 'show']);
+Route::get('/session/delete', [SessionController::class, 'delete']);
+
+// Request - Parameter Variable
+Route::get('/pegawai/{nama}', [PegawaiController::class, 'index']);
+
+// Request - Menangkap Data Melalui Inputan
+Route::get('/formulir',         [PegawaiController::class, 'formulir']);
+Route::post('/formulir/proses', [PegawaiController::class, 'proses']);
+
+/// ACARA 18 - Validation Form dan Error Handling
+use App\Http\Controllers\CobaController;
+
+Route::get('/cobaerror',        [CobaController::class, 'index']);
+Route::get('/cobaerror/{nama}', [CobaController::class, 'index']);
+
+/// ACARA 19 - File Upload dan Manipulasi Gambar
+use App\Http\Controllers\UploadController;
+
+// Langkah 1: Route untuk menampilkan form upload dan proses upload biasa
+Route::get('/upload',          [UploadController::class, 'upload'])->name('upload');
+Route::post('/upload/proses',  [UploadController::class, 'proses_upload'])->name('upload.proses');
+
+// Langkah 18: Route untuk upload dengan resize (Intervention Image)
+Route::post('/upload/resize',  [UploadController::class, 'resize_upload'])->name('upload.resize');
+
+/// ACARA 20 - Multiple Upload dengan Dropzone
+
+// Langkah 1: Route dropzone image upload
+Route::get('/dropzone',        [UploadController::class, 'dropzone'])->name('dropzone');
+Route::post('/dropzone/store', [UploadController::class, 'dropzone_store'])->name('dropzone.store');
+
+// Langkah 7: Route dropzone PDF upload
+Route::get('/pdf_upload',      [UploadController::class, 'pdf_upload'])->name('pdf.upload');
+Route::post('/pdf/store',      [UploadController::class, 'pdf_store'])->name('pdf.store');
