@@ -1,0 +1,5209 @@
+BUKU KERJA PRAKTIK MAHASISWA
+(BKPM)
+WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+TIF140706
+SEMESTER 4
+OLEH :
+1. Raditya Arief Pratama, S.Kom., M.Eng.
+PROGRAM STUDI TEKNIK INFORMATIKA PSDKU Kampus 3 Kab. Nganjuk
+JURUSAN TEKNOLOGI INFORMASI
+POLITEKNIK NEGERI JEMBER
+TAHUN 2022
+
+-- 1 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+ii
+KEMENTERIAN PENDIDIKAN, KEBUDAYAAN, RISET, DAN
+TEKNOLOGI
+POLITEKNIK NEGERI JEMBER
+LEMBAR PENGESAHAN
+BUKU KERJA PRAKTIKUM MAHASISWA (BPKM)
+WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+TIF140706
+Mengetahui,
+Koordinator Program Studi Koord. / Tim Matakuliah Penulis
+Ulfa Emi R., S.Kom., M.Kom.
+NIP. 19970628 202203 2 018
+Raditya Arief P., S.Kom., M.Eng.
+NRP. D19931009 2021 031
+Raditya Arief P., S.Kom., M.Eng.
+NRP. D19931009 2021 031
+Menyetujui,
+Ketua Jurusan
+Hendra Yufit Riskiawan, S.Kom, M.Cs.
+NIP. 19830203 200604 1 003
+
+-- 2 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+iii
+KATA PENGANTAR
+Puji Syukur kehadirat Tuhan Yang Maha Esa karena atas limpahan rahmat-Nya
+sehingga kami dapat menyelesaikan Rencana Pembelajaran Semester BKPM Workshop
+Sistem Informasi Web Framework. Matakuliah ini mengajarakan kepada mahasiswa tentang
+proses pengembangan aplikasi berbasis Web Framework dengan bahasa pemrograman
+PHP. Pemilihan Framework berbasis bahasa pemrograman PHP ini didasarkan pada masih
+tingginya penggunaan bahasa PHP untuk pengembangan WEB, sehingga lulusan diharapkan
+memiliki kemampuan bekerja di industri pengembangan aplikasi berbasis WEB. Matakuliah
+ini juga mengajarkan proses pengembangan dengan pendekatan OOP, proses
+pengembangan yang dimaksud didasarkan pada penggunaan aplikasi version control.
+Version control adalah sebuah sistem yang mencatat setiap perubahan terhadap sebuah
+berkas atau kumpulan berkas sehingga pada suatu saat anda dapat kembali kepada salah
+satu versi dari berkas tersebut. Tujuan akhir dari matakuliah ini adalah mahasiswa yang
+mampu bersaing dalam industri pengembangan aplikasi berbasis WEB. BKPM ini disusun
+berdasarkan metode Project Base Learning yaitu pendekatan pengajaran yang dibangun di
+atas kegiatan pembelajaran dan tugas nyata yang memberikan tantangan bagi peserta didik
+yang terkait dengan kehidupan sehari-hari untuk dipecahkan secara berkelompok Kami
+menyadari masih banyak kekurangan dalam penyusunan BKPM ini. Oleh karena itu, kami
+sangat mengharapkan kritik dan saran demi perbaikan dan kesempurnaan modul ini. Kami
+mengucapkan terima kasih kepada berbagai pihak yang telah membantu proses penyelesain
+RPS ini. Semoga BKPMini dapat bermanfaat bagi kita semua.
+Nganjuk, 17 November 2022
+Penulis,
+Raditya Arief P., S.Kom., M.Eng.
+NRP. D19931009 2021 031
+
+-- 3 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+iv
+DAFTAR ISI
+LEMBAR PENGESAHAN ............................................................................................ ii
+KATA PENGANTAR ..................................................................................................iii
+DAFTAR ISI ............................................................................................................iv
+ACARA 1. Instalasi Composer dan Instalasi Laravel dengan Composer ......................... 1
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................... 1
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................... 1
+c. Indikator Penilaian ........................................................................................ 1
+d. Dasar Teori ................................................................................................... 1
+e. Alat dan Bahan ............................................................................................. 2
+f. Prosedur Kerja .............................................................................................. 2
+g. Hasil dan Pembahasan ................................................................................... 9
+h. Kesimpulan................................................................................................... 9
+i. Rubrik Penilaian .......................................................................................... 10
+ACARA 2. Membuat Akun Github, Repository dan Upload Projek Ke Github ................. 11
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 11
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 11
+c. Indikator Penilaian ...................................................................................... 11
+d. Dasar Teori ................................................................................................. 12
+e. Alat dan Bahan ........................................................................................... 12
+f. Prosedur Kerja ............................................................................................ 12
+g. Hasil dan Pembahasan ................................................................................. 20
+h. Kesimpulan................................................................................................. 21
+i. Rubrik Penilaian .......................................................................................... 21
+ACARA 3. Dasar Routing dan Route Parameter ........................................................ 22
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 22
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 22
+c. Indikator Penilaian ...................................................................................... 22
+d. Dasar Teori ................................................................................................. 22
+e. Alat dan Bahan ........................................................................................... 23
+f. Prosedur Kerja ............................................................................................ 23
+g. Hasil dan Pembahasan ................................................................................. 28
+h. Kesimpulan................................................................................................. 28
+i. Rubrik Penilaian .......................................................................................... 28
+ACARA 4. Named Route / Route Bernama dan Group Routing.................................... 30
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 30
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 30
+c. Indikator Penilaian ...................................................................................... 30
+
+-- 4 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+v
+d. Dasar Teori ................................................................................................. 31
+e. Alat dan Bahan ........................................................................................... 31
+f. Prosedur Kerja ............................................................................................ 32
+g. Hasil dan Pembahasan ................................................................................. 35
+h. Kesimpulan................................................................................................. 35
+i. Rubrik Penilaian .......................................................................................... 35
+ACARA 5. Membuat Model View Controller Pada Laravel (1) ...................................... 37
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 37
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 37
+c. Indikator Penilaian ...................................................................................... 37
+d. Dasar Teori ................................................................................................. 37
+e. Alat dan Bahan ........................................................................................... 39
+f. Prosedur Kerja ............................................................................................ 39
+g. Hasil dan Pembahasan ................................................................................. 43
+h. Kesimpulan................................................................................................. 43
+i. Rubrik Penilaian .......................................................................................... 43
+ACARA 6. Membuat Model View Controller Pada Laravel (2) ...................................... 45
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 45
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 45
+c. Indikator Penilaian ...................................................................................... 45
+d. Dasar Teori ................................................................................................. 46
+e. Alat dan Bahan ........................................................................................... 46
+f. Prosedur Kerja ............................................................................................ 46
+g. Hasil dan Pembahasan ................................................................................. 51
+h. Kesimpulan................................................................................................. 51
+i. Rubrik Penilaian .......................................................................................... 51
+ACARA 7. Menambahkan Template dengan Blade Laravel (Bootstrap) ........................ 53
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 53
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 53
+c. Indikator Penilaian ...................................................................................... 53
+d. Dasar Teori ................................................................................................. 54
+e. Alat dan Bahan ........................................................................................... 54
+f. Prosedur Kerja ............................................................................................ 54
+g. Hasil dan Pembahasan ................................................................................. 60
+h. Kesimpulan................................................................................................. 60
+i. Rubrik Penilaian .......................................................................................... 60
+ACARA 8. Menambahkan Template dengan Blade Laravel (Bootstrap) ........................ 61
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 61
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 61
+c. Indikator Penilaian ...................................................................................... 61
+
+-- 5 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+vi
+d. Dasar Teori ................................................................................................. 62
+e. Alat dan Bahan ........................................................................................... 62
+f. Prosedur Kerja ............................................................................................ 62
+g. Hasil dan Pembahasan ................................................................................. 69
+h. Kesimpulan................................................................................................. 69
+i. Rubrik Penilaian .......................................................................................... 69
+ACARA 9. Membuat Database dan Migration pada Laravel (1) ................................... 70
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 70
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 70
+c. Indikator Penilaian ...................................................................................... 70
+d. Dasar Teori ................................................................................................. 71
+e. Alat dan Bahan ........................................................................................... 71
+f. Prosedur Kerja ............................................................................................ 71
+g. Hasil dan Pembahasan ................................................................................. 73
+h. Kesimpulan................................................................................................. 73
+i. Rubrik Penilaian .......................................................................................... 73
+ACARA 10. Membuat Database dan Migration pada Laravel (2).................................. 74
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 74
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 74
+c. Indikator Penilaian ...................................................................................... 74
+d. Dasar Teori ................................................................................................. 74
+e. Alat dan Bahan ........................................................................................... 75
+f. Prosedur Kerja ............................................................................................ 75
+g. Hasil dan Pembahasan ................................................................................. 78
+h. Kesimpulan................................................................................................. 78
+i. Rubrik Penilaian .......................................................................................... 78
+ACARA 11. Membuat Auth Login dan Register Username Pada Laravel ....................... 79
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 79
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 79
+c. Indikator Penilaian ...................................................................................... 79
+d. Dasar Teori ................................................................................................. 80
+e. Alat dan Bahan ........................................................................................... 80
+f. Prosedur Kerja ............................................................................................ 80
+g. Hasil dan Pembahasan ................................................................................. 84
+h. Kesimpulan................................................................................................. 84
+i. Rubrik Penilaian .......................................................................................... 84
+ACARA 12. Pengenalan Middleware dan Middleware Lanjutan .................................... 86
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 86
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 86
+c. Indikator Penilaian ...................................................................................... 87
+
+-- 6 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+vii
+d. Dasar Teori ................................................................................................. 87
+e. Alat dan Bahan ........................................................................................... 95
+f. Prosedur Kerja ............................................................................................ 95
+g. Hasil dan Pembahasan ................................................................................. 95
+h. Kesimpulan................................................................................................. 95
+i. Rubrik Penilaian .......................................................................................... 95
+ACARA 13. Membuat CRUD (Query Builder) (1) ....................................................... 97
+a. Capaian Pembelajaran Mata Kuliah (CPMK) .................................................... 97
+b. Penilaian Bertahap BNSP (Skill Passport) ....................................................... 97
+c. Indikator Penilaian ...................................................................................... 97
+d. Dasar Teori ................................................................................................. 97
+e. Alat dan Bahan ........................................................................................... 97
+f. Prosedur Kerja ............................................................................................ 98
+g. Hasil dan Pembahasan ................................................................................107
+h. Kesimpulan................................................................................................107
+i. Rubrik Penilaian .........................................................................................107
+ACARA 14. Membuat CRUD (Query Builder) (2) ......................................................109
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................109
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................109
+c. Indikator Penilaian .....................................................................................109
+d. Dasar Teori ................................................................................................109
+e. Alat dan Bahan ..........................................................................................110
+f. Prosedur Kerja ...........................................................................................110
+h. Kesimpulan................................................................................................114
+i. Rubrik Penilaian .........................................................................................114
+ACARA 15. Membuat CRUD (Query Eloquent) (1) ....................................................116
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................116
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................116
+c. Indikator Penilaian .....................................................................................116
+d. Dasar Teori ................................................................................................116
+e. Alat dan Bahan ..........................................................................................117
+f. Prosedur Kerja ...........................................................................................117
+g. Hasil dan Pembahasan ................................................................................124
+h. Kesimpulan................................................................................................124
+i. Rubrik Penilaian .........................................................................................125
+ACARA 16. Membuat CRUD (Query Eloquent) (2) ....................................................126
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................126
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................126
+c. Indikator Penilaian .....................................................................................127
+d. Dasar Teori ................................................................................................127
+
+-- 7 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+viii
+e. Alat dan Bahan ..........................................................................................127
+f. Prosedur Kerja ...........................................................................................127
+g. Hasil dan Pembahasan ................................................................................131
+h. Kesimpulan................................................................................................131
+i. Rubrik Penilaian .........................................................................................131
+ACARA 17. Session dan Request ...........................................................................133
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................133
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................133
+c. Indikator Penilaian .....................................................................................134
+d. Dasar Teori ................................................................................................134
+e. Alat dan Bahan ..........................................................................................141
+f. Prosedur Kerja ...........................................................................................141
+g. Hasil dan Pembahasan ................................................................................141
+h. Kesimpulan................................................................................................141
+i. Rubrik Penilaian .........................................................................................141
+ACARA 18. Validation Form dan Error Handling .......................................................142
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................142
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................142
+c. Indikator Penilaian .....................................................................................143
+d. Dasar Teori ................................................................................................143
+e. Alat dan Bahan ..........................................................................................150
+f. Prosedur Kerja ...........................................................................................150
+g. Hasil dan Pembahasan ................................................................................150
+h. Kesimpulan................................................................................................151
+i. Rubrik Penilaian .........................................................................................151
+ACARA 19. File Upload dan Manipulasi Gambar .......................................................152
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................152
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................152
+c. Indikator Penilaian .....................................................................................153
+d. Dasar Teori ................................................................................................153
+e. Alat dan Bahan ..........................................................................................162
+f. Prosedur Kerja ...........................................................................................162
+g. Hasil dan Pembahasan ................................................................................162
+h. Kesimpulan................................................................................................162
+i. Rubrik Penilaian .........................................................................................162
+ACARA 20. Multiple Upload dengan Dropzone dan Upload File Dokumen ....................164
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................164
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................164
+c. Indikator Penilaian .....................................................................................165
+d. Dasar Teori ................................................................................................165
+
+-- 8 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+ix
+e. Alat dan Bahan ..........................................................................................170
+f. Prosedur Kerja ...........................................................................................170
+g. Hasil dan Pembahasan ................................................................................171
+h. Kesimpulan................................................................................................171
+i. Rubrik Penilaian .........................................................................................171
+ACARA 21. API (Application Programming Interface) (1) ..........................................173
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................173
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................173
+c. Indikator Penilaian .....................................................................................174
+d. Dasar Teori ................................................................................................174
+e. Alat dan Bahan ..........................................................................................174
+f. Prosedur Kerja ...........................................................................................174
+g. Hasil dan Pembahasan ................................................................................176
+h. Kesimpulan................................................................................................176
+i. Rubrik Penilaian .........................................................................................176
+ACARA 22. API (Application Programming Interface) (2) ..........................................178
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................178
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................178
+c. Indikator Penilaian .....................................................................................179
+d. Dasar Teori ................................................................................................179
+e. Alat dan Bahan ..........................................................................................179
+f. Prosedur Kerja ...........................................................................................179
+g. Hasil dan Pembahasan ................................................................................183
+h. Kesimpulan................................................................................................183
+i. Rubrik Penilaian .........................................................................................183
+ACARA 23-26. Presentasi Progress Project Workshop ..............................................185
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................185
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................185
+c. Indikator Penilaian .....................................................................................186
+d. Dasar Teori ................................................................................................186
+e. Alat dan Bahan ..........................................................................................186
+f. Prosedur Kerja ...........................................................................................186
+g. Hasil dan Pembahasan ................................................................................186
+h. Kesimpulan................................................................................................186
+i. Rubrik Penilaian .........................................................................................186
+ACARA 27-28. Pengujian Project dan Pembuatan Manual Book .................................186
+a. Capaian Pembelajaran Mata Kuliah (CPMK) ...................................................188
+b. Penilaian Bertahap BNSP (Skill Passport) ......................................................188
+c. Indikator Penilaian .....................................................................................189
+d. Dasar Teori ................................................................................................189
+
+-- 9 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+x
+e. Alat dan Bahan ..........................................................................................192
+f. Prosedur Kerja ...........................................................................................193
+g. Hasil dan Pembahasan ................................................................................193
+h. Kesimpulan................................................................................................193
+i. Rubrik Penilaian .........................................................................................193
+
+-- 10 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+1
+ACARA 1. Instalasi Composer dan Instalasi Laravel dengan
+Composer
+Pokok Bahasan : Instalasi Composer dan Instalasi Laravel dengan
+Composer
+Acara Praktikum/Praktik : Minggu 1/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan instalasi Composer
+2. Mahasiswa mampu memahami dan mengimplementasikan instalasi Laravel
+menggunakan Composer
+3. Mahasiswa mampu memahami dan mengimplementasikan GitHub sebagai
+repositori
+4. Mahasiswa mampu memahami dan mengimplementasikan aplikasi version control
+Git
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.001.01 Menganalisis Tools • Mengindentifikasi tools
+yang akan digunakan
+• Menggunakan tools
+perangkat lunak
+2 J.620100.002.01 Menganalisis Skalabilitas
+Perangkat Lunak
+• Menggunakan tools
+perangkat lunak
+• Menganalisis kebutuhan
+skalabilitas
+c. Indikator Penilaian
+1. Ketepatan memahami dan implementasi instalasi composer dan Laravel.
+2. Ketepatan dalam menjelaskan overview sistem informasi web framework.
+3. Ketepatan melakukan manajemen file pada github.
+d. Dasar Teori
+Sebelum melakukan instalasi Laravel Anda harus menginstall Composer terlebih
+dahulu. Composer berfungsi untuk menghubungkan project aplikasi dengan library
+dari packagist.org. Packagist merupakan situs yang menyimpan banyak library PHP
+yang bisa digunakan melalui Composer.
+
+-- 11 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+2
+Selain menghubungkan dengan Packagist, Composer punya banyak manfaat
+untuk Anda. Beberapa di antaranya adalah:
+● Membuat programming dengan PHP jadi lebih terstruktur dengan konsep MVC.
+● Composer punya fitur autoload sehingga Anda tidak perlu memasukkan semua
+class PHP yang dibutuhkan.
+● Anda tidak perlu memasukkan package secara manual karena semua package
+sudah tersedia otomatis di Composer.
+Laravel adalah framework yang akan membantu Anda memaksimalkan
+penggunaan PHP dalam proses pengembangan website. Lengkapnya package yang
+dimiliki Laravel akan membuat PHP menjadi lebih powerful, cepat, aman, dan mudah
+digunakan. Berikut ini adalah cara install Laravel dengan Composer di Windows, dalam
+penjelasan ini akan digunakan Laravel 6.
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+1. Download File Composer
+Sebelum melakukan instalasi, hal pertama yang harus dilakukan adalah
+mengunduh file Composer. Buka link https://getcomposer.org/ untuk
+mengunduh file tersebut.
+2. Install Composer
+
+-- 12 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+3
+Pertama akan muncul halaman seperti pada gambar dibawah ini. Klik Next untuk
+melanjutkan ke proses instalasi.
+3. Tentukan Lokasi File Instalasi
+Selanjutnya Anda akan diminta untuk menentukan lokasi file php (php.exe) yang
+akan digunakan pada command line (PHP CLI- Command Line Interface).
+File tersebut biasanya berada di dalam folder php. Jika Anda menggunakan
+XAMPP, lokasi file ini akan berada di C:\xampp\php. Pastikan pilih lokasi instalasi
+Composer berjalan di C:\xampp\php\php.exe. Klik Next apabila lokasi file php
+sudah benar.
+
+-- 13 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+4
+4. Pilih Penggunaan Proxy
+Kemudian Anda akan diminta untuk memilih, apakah Anda akan menggunakan
+proxy atau tidak. Jika Anda ingin menggunakan proxy, klik centang dan masukkan
+URL proxy Anda. Apabila Anda tidak ingin menggunakan proxy, langsung klik Next
+untuk melanjutkan instalasi.
+5. Review Lokasi Instalasi
+Selanjutnya pastikan kalau proses instalasi berjalan di lokasi file yang seharusnya,
+yaitu C:\xampp\php\php.exe. Jika sudah benar, klik Install.
+6. Review Perubahan Instalasi
+Berikutnya adalah tampilan pemberitahuan bahwa telah terjadi perubahan pada
+Windows environment. Perubahan ini dimaksudkan agar Composer dapat
+dijalankan pada Command Prompt.
+
+-- 14 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+5
+7. Instalasi Selesai
+Proses instalasi selesai, klik Finish untuk menutup jendela instalasi Composer.
+8. Cek Instalasi Composer
+Setelah proses instalasi Composer selesai, langkah selanjutnya adalah cek
+instalasi Composer menggunakan Command Prompt. Caranya adalah Tekan
+Win+R lalu ketik cmd dan klik Ok.
+
+-- 15 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+6
+Maka Anda akan diarahkan ke jendela Command Prompt masukkan perintah
+seperti di bawah ini untuk mengecek instalasi sukses atau tidak.
+Apabila muncul seperti gambar di atas, instalasi Anda berhasil.
+9. Masuk Command Prompt
+Buat folder baru dengan nama Projek di Drive D, lalu buka folder tersebut. Tekan
+Shift + Klik Kanan untuk menampilkan menu command prompt. Klik Open
+command window here.
+Atau masuk Command Prompt melalui Run. Caranya adalah klik Win+R lalu ketik
+cmd dan klik OK. Ubah direktori ke lokasi folder Projek.
+
+-- 16 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+7
+D:
+cd D:/Projek
+10. Mulai Proses Install Laravel
+Selanjutnya jika sudah masuk direktori Projek, Anda harus membuat
+request untuk mengambil (serta menginstall) file Laravel yang telah disediakan
+dalam repositori Github. Gunakan perintah ini untuk melakukan request:
+Jika perintah telah berhasil dimasukkan, Composer akan mulai melakukan proses
+pengambilan data serta instalasi Laravel ke dalam direktori yang telah Anda
+tentukan. Pastikan bahwa koneksi internet dalam keadaan stabil agar tidak terjadi
+gangguan pada saat proses pengambilan data Laravel.
+
+-- 17 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+8
+11. Cek Instalasi Laravel di Web Browser
+Setelah proses download file Laravel selesai, nantinya akan ada folder baru pada
+direktori file server dengan nama sesuai nama project yang telah Anda tentukan
+sebelumnya pada folder Projek.
+Untuk memastikan bahwa Laravel sukses terinstall dan siap untuk digunakan,
+arahkan Command Prompt atau Terminal menuju direktori yang telah Anda buat
+sebelumnya. Lalu, masukkan perintah berikut ke dalam Command Prompt atau
+Terminal:
+php artisan serve
+Jika muncul tulisan Laravel development server started pada Command Prompt
+atau Terminal, langkah selanjutnya adalah membuka link yang telah disediakan
+oleh Laravel. Secara default, Anda akan diarahkan menuju alamat server, yaitu
+127.0.0.1:8000. Nantinya, akan muncul tampilan homepage dengan tulisan
+Laravel di bagian tengah seperti pada gambar di bawah ini:
+
+-- 18 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+9
+Jika muncul seperti pada tampilan di atas, proses instalasi Laravel Anda telah
+berhasil.
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa memahami dan mengimplementasikan instalasi Composer
+2. Mahasiswa memahami dan mengimplementasikan instalasi Laravel menggunakan
+Composer
+3. Mahasiswa memahami dan mengimplementasikan GitHub sebagai repositori
+4. Mahasiswa memahami dan mengimplementasikan aplikasi version control Git
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik, Kesimpulan
+dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 19 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+10
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilaian
+Keaktifan Aktif berpartisipasi pada diskusi kelompok
+dalam pemecahan studi kasus dan memberikan
+solusi terbaik dalam melakukan instalasi
+composer dan Laravel serta
+mengimplementasikan github sebagai repositori
+dan aplikasi version control
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang dimiliki
+dalam melakukan instalasi composer dan
+Laravel serta mengimplementasikan github
+sebagai repositori dan aplikasi version control
+yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus
+dan mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi mengenai instalasi composer
+dan Laravel serta mengimplementasikan github
+sebagai repositori dan aplikasi version control
+dalam mengimplementasikan studi kasus
+15%
+Solusi Rekomendasi solusi dalam memecahkan studi
+kasus dengan melakukan instalasi composer
+dan Laravel serta mengimplementasikan github
+sebagai repositori dan aplikasi version control
+sesuai dengan permasalahan yang ada
+30%
+Laporan Menyajikan informasi yang runtut, lengkap dan
+jelas terkait instalasi composer dan Laravel
+serta mengimplementasikan github sebagai
+repositori dan aplikasi version control dalam
+bentuk laporan
+25%
+Total 100%
+
+-- 20 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+11
+ACARA 2. Membuat Akun Github, Repository dan Upload Projek Ke
+Github
+Pokok Bahasan : Membuat Akun Github, Repository dan Upload
+Projek Ke Github
+Acara Praktikum/Praktik : Minggu 1/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan instalasi Composer
+2. Mahasiswa mampu memahami dan mengimplementasikan instalasi Laravel
+menggunakan Composer
+3. Mahasiswa mampu memahami dan mengimplementasikan GitHub sebagai
+repositori
+4. Mahasiswa mampu memahami dan mengimplementasikan aplikasi version control
+Git
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.003.01 Melakukan Identifikasi
+Library, Komponen atau
+Framework yang Diperlukan
+• Menganalisis library,
+komponen, atau
+framework yang sesuai
+dengan konteks
+• Membuat proof of
+concept library,
+komponen atau
+framework berdasarkan
+konteks kebutuhan
+• Merancang integrasi
+dan batasan
+penggunaan library,
+komponen atau
+framework
+2 J.620100.006.01 Merancang User Experience • Menganalisis kebutuhan
+dan skenario
+penggunaan
+• Merancang layout
+tampilan dan skenario
+penggunaan
+c. Indikator Penilaian
+1. Ketepatan memahami dan implementasi instalasi composer dan Laravel.
+2. Ketepatan dalam menjelaskan overview sistem informasi web framework.
+
+-- 21 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+12
+3. Ketepatan melakukan manajemen file pada github.
+d. Dasar Teori
+Github merupakan salah satu aplikasi VCS (Version Control System) yang populer,
+yaitu git. Git yang akan saya bahas ini memerlukan server repository untuk
+menyimpan kode-kode program (berbagai versi), dan saya akan menggunakan server
+github sebagai tempat untuk menyimpan. Kenapa github? karena github adalah salah
+satu repository yang populer di kalangan developer, serta dapat digunakan secara
+gratis.
+Sebelum kita membuat repository di github lebih baiknya kita mengetahui
+perintah-perintah dasar github, yaitu:
+git init : untuk membuat repositori lokal di dalam folder project.
+git clone : meng-clone atau meng-copy projek dari repositori
+git status : untuk menampilkan status pada repositori lokal.
+git add : menambah file baru pada repositori yang dipilih.
+git commit : menyimpan perubahan, dan setiap perubahan ini wajib memberikan
+keterangan pada setiap perubahan.
+git push : mengirimkan perubahan file setelah di commit ke repositori.
+git pull : mengambil file yang sudah di ubah dan di upload.
+git branch : melihat branch yang tersedia pada repositori.
+git merge : menggabungkan semua branch yang ada pada repositori.
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+Sebelum kita dapat memulai penjelasan git ini, saya akan menuliskan cara membuat
+akun git di github. Silakan buka browser dan masukkan alamat github yang ber URL:
+https://github.com. Apabila berhasil, anda akan ditampilkan halaman depan github
+sebagai berikut:
+
+-- 22 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+13
+klik tombol Sign Up untuk mendaftar akun ke github siapkan nama user yang akan
+anda daftarkan sebagai akun github anda seperti berikut ini:
+masukkan username yang akan digunakan dan masukkan email yang aktif, kemudian
+masukkan password yang akan saya gunakan untuk login di github dan klik tombol
+Create Account. Setelah di klik anda akan diarahkan ke halaman selamat datang
+berikut:
+
+-- 23 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+14
+Pada halaman tersebut meminta anda untuk memilih rencana penggunaan repository
+di github, pilih pengaturan sesuai kebutuhan yang anda perlukan. Karena kita akan
+menggunakan repository ini untuk belajar di github, pilih student dan pilih
+pengaturan lain sesuai kebutuhan. kemudian saya klik Complete setup untuk
+melanjutkan pembuatan akun github tersebut. Setelah di klik, maka akan di arahkan
+ke halaman berikut ini:
+Buka akun email anda dan klik tombol Verify email address
+
+-- 24 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+15
+Setelah akun github di verifikasi melalui link di email, kita akan diarahkan ke halaman
+awal berikut. Sampai pada halaman ini anda telah berhasil mendaftarkan akun github.
+Langkah - langkah membuat repository:
+1. Login ke github.com dan buatlah sebuah repository baru dengan mengeklik
+tombol yang terletak pada kanan atas atau pada sidebar karena pertama kita
+membuat repository seperti gambar berikut:
+2. Buat repository baru, misalnya dengan nama “produktif” kemudian klik tombol
+berikut tampilan Create a new repository:
+
+-- 25 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+16
+3. Sekarang kita bisa mengakses remote repository dengan url
+https://github.com/labksi/produktif.git
+
+-- 26 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+17
+4. Arahkan pada direktori tempat project akan diupload ke repository di Github.
+5. Untuk pengguna Windows klik kanan folder project dan pilih Git Bash. Berikut
+gambarnya:
+6. Jika baru pertama kali meggunakan software Git, sebaiknya konfigurasi username
+dan email dulu:
+
+-- 27 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+18
+git config --global user.name "username anda"
+git config --global user.email "email anda"
+7. Setelah melakukan konfigurasi username dan email, kemudian lakukan inisiasi
+dengan menulis perintah berikut
+git init
+8. Kemudian tambahkan semua file yang ada dalam folder project kita, ketikan
+git add *
+9. Kemudian commit projectnya, sebagai contoh disini commit message “First
+Upload”
+git commit -m “First Upload”
+10. Setelah kita buat commit untuk projectnya, remote repository yang telah dibuat
+tadi
+git remote add origin https://github.com/labksi/produktif.git
+11. Buatlah cabang repository master
+
+-- 28 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+19
+git branch -M master
+12. Setelah meremote repository, kemudian kita pull projectnya dengan perintah
+git pull origin master
+13. Kirim project ke repository kita.
+git push origin master
+14. Terakhir, kita akan diminta username dan password kita. Untuk password
+mungkin kita tidak akan melihat password yang kita ketikan
+atau jika gagal login tampil seperti berikut :
+15. Tunggu sampai project selesai di upload
+
+-- 29 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+20
+16. Jika proses upload selesai, cek pada Github lalu refresh repository, maka file kita
+sudah terupload disana
+g. Hasil dan Pembahasan
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 30 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+21
+h. Kesimpulan
+1. Mahasiswa memahami dan mengimplementasikan instalasi Composer
+2. Mahasiswa memahami dan mengimplementasikan instalasi Laravel menggunakan
+Composer
+3. Mahasiswa memahami dan mengimplementasikan GitHub sebagai repositori
+4. Mahasiswa memahami dan mengimplementasikan aplikasi version control Git
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilaian
+Keaktifan Aktif berpartisipasi pada diskusi kelompok
+dalam pemecahan studi kasus dan memberikan
+solusi terbaik dalam melakukan instalasi
+composer dan Laravel serta
+mengimplementasikan github sebagai repositori
+dan aplikasi version control
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang dimiliki
+dalam melakukan instalasi composer dan
+Laravel serta mengimplementasikan github
+sebagai repositori dan aplikasi version control
+yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus
+dan mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi mengenai instalasi composer
+dan Laravel serta mengimplementasikan github
+sebagai repositori dan aplikasi version control
+dalam mengimplementasikan studi kasus
+15%
+Solusi Rekomendasi solusi dalam memecahkan studi
+kasus dengan melakukan instalasi composer
+dan Laravel serta mengimplementasikan github
+sebagai repositori dan aplikasi version control
+sesuai dengan permasalahan yang ada
+30%
+Laporan Menyajikan informasi yang runtut, lengkap dan
+jelas terkait instalasi composer dan Laravel
+serta mengimplementasikan github sebagai
+repositori dan aplikasi version control dalam
+bentuk laporan
+25%
+Total 100%
+
+-- 31 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+22
+ACARA 3. Dasar Routing dan Route Parameter
+Pokok Bahasan : Dasar Routing dan Route Parameter
+Acara Praktikum/Praktik : Minggu 2/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan dasar Routing
+2. Mahasiswa mampu memahami dan mengimplementasikan dasar Routing
+Parameter
+3. Mahasiswa mampu memahami dan mengimplementasikan Named Routing
+4. Mahasiswa mampu memahami dan mengimplementasikan Group Routing
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.003.01 Melakukan Identifikasi
+Library, Komponen atau
+Framework yang Diperlukan
+• Menganalisis library,
+komponen, atau framework
+yang sesuai dengan konteks
+• Membuat proof of concept
+library, komponen atau
+framework berdasarkan
+konteks kebutuhan
+• Merancang integrasi dan
+batasan penggunaan library,
+komponen atau framework
+2 J.620100.006.01 Merancang User Experience • Menganalisis kebutuhan dan
+skenario penggunaan
+• Merancang layout tampilan
+dan skenario penggunaan
+c. Indikator Penilaian
+1. Ketepatan memahami dan mengimplementasikan dasar Routing
+2. Ketepatan memahami dan mengimplementasikan dasar Routing Parameter
+3. Ketepatan memahami dan mengimplementasikan Named Routing
+4. Ketepatanmemahami dan mengimplementasikan Group Routing
+d. Dasar Teori
+Secara dasar Route Laravel adalah metode yang sangat sederhana dan ekspresif
+untuk menentukan rute dari URI dan Closure contoh rute dasar:
+
+-- 32 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+23
+Suatu ketika, kita perlu mendapatkan segmen dari URI dalam rute kita. Misalnya, kita
+mungkin perlu mengambil ID pengguna dari URL. Kita dapat melakukannya parameter
+pada route :
+Kita dapat menentukan parameter route sebanyak yang diperlukan seperti :
+Route parameter selalu terbungkus dalam tanda {}kurung kurawal dan harus terdiri
+dari karakter alfabet, dan tidak boleh berisi karakter -. Gunakan underscore / garis
+bawah ( _) sebagai pemisah kata.
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+1. File Route Default
+Route Laravel terletak di dalam file yang terletak pada folder atau direktori routes.
+File-file ini secara otomatis ada pada struktur direktori framework Laravel. File
+routes/web.php mendefinisikan rute untuk antarmuka web yang kita develop. Rute
+
+-- 33 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+24
+ini dikelompokkan di web middleware, yang menyediakan fitur seperti status
+session dan CSRF protection. Sedangkan routes/api.php dikelompokkan ke api
+middleware.
+Dalam menentukan rute di file routes/web.php. Misalnya, kita akan mengakses URL
+berikut http://127.0.0.0:8000/user di browser, route yang harus dituliskan yaitu:
+Sedangkan dalam file routes/api.php, prefix /api secara otomatis diterapkan dalam
+URL sehingga kita tidak perlu menerapkannya secara manual ke setiap rute di file
+routes/api.php. Kita dapat mengubah prefix dan option lainnya dengan
+mengubahnya di file RouteServiceProvider Class.
+2. Metode Router yang Tersedia
+Router memungkinkan Kita mendaftarkan rute yang merespons kata kerja HTTP
+apapun:
+Kadang kali kita menulis route yang akan merespons dengan beberapa kata kerja
+HTTP. Kita dapat menggunakan metode match. Atau, kita dapat mendaftarkan
+route yang merespons semua kata kerja HTTP menggunakan metode any:
+Pada Laravel terbaru, default route tersebut adalah :
+Route::get('/user', [UserController::class, 'index']);
+
+-- 34 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+25
+3. CSRF Protection
+Setiap form HTML dengan metode route POST, PUT atau DELETE yang ditentukan
+dalam route file web harus menyertakan CSRF token field. Jika tidak, request akan
+ditolak.
+4. Redirect Route
+Jika kita menentukan route yang mengalihkan ke URL lain, Kita dapat
+menggunakan metode Route::redirect. Metode ini menyediakan shortcut yang
+mudah sehingga kita tidak perlu menentukan route secara lengkap atau menjadi
+pengontrol untuk melakukan pengalihan sederhana:
+Secara default, Route::redirect memberikan feedback code status 302. Kita
+dapat menyesuaikan kode status menggunakan parameter opsional ketiga :
+Kita dapat menggunakan metode Route::permanentRedirect untuk memberikan
+feedback code status 301 :
+
+-- 35 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+26
+5. Route View
+Jika route yang kita buat akan memberikan return sebuah view, Kita dapat
+menggunakan metode Route::view. Pada argument kedua kita bisa masukkan
+nama file viewnya dan argument ke tiga kita isi dengan data yang bisa berupa
+variable dan array:
+6. Parameter Opsional
+Terkadang kita mungkin perlu menentukan route parameter, tetapi menjadikan
+keberadaan route parameter itu opsional atau bisa jadi tidak digunakan. Kita dapat
+melakukannya dengan memberi tanda ? setelah nama parameter. Pastikan untuk
+memberikan nilai default pada variabel rute yang sesuai:
+7. Regular Expression Constraints
+Kita dapat membatasi format parameter rute Kita menggunakan metode where
+pada route instance. Metode where menerima nama parameter dan ekspresi
+reguler mendefinisikan bagaimana parameter harus dibatasi:
+
+-- 36 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+27
+8. Global Constraints
+Jika kita ingin route parameter selalu dibatasi oleh reguler expression tertentu, Kita
+dapat menggunakan metode pattern. Kita harus menentukan pola-pola ini dalam
+metode boot di RouteServiceProvider:
+Setelah pola ditentukan, secara otomatis akan diterapkan ke semua route
+menggunakan nama parameter itu:
+
+-- 37 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+28
+9. Encoded Forward Slashes
+Komponen pada routing Laravel memungkinkan semua karakter bisa dimasukkan
+kecuali /. Secara eksplisit mengizinkan / untuk menjadi bagian dari placeholder kita
+menggunakan kondisi expression reguler where:
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan dasar Routing
+2. Mahasiswa mampu memahami dan mengimplementasikan dasar Routing
+Parameter
+3. Mahasiswa mampu memahami dan mengimplementasikan Named Routing
+4. Mahasiswa mampu memahami dan mengimplementasikan Group Routing
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi
+terbaik dengan membuat routing, routing
+parameter, named routing dan group routing
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang sudah
+didapatkan terkait membuat routing, routing
+parameter, named routing dan group routing yang
+sudah didapatkan dengan mengidentifikasi
+permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 38 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+29
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilai
+an
+Literasi Sumber referensi terkait membuat routing, routing
+parameter, named routing dan group routing dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi
+kasus terkait membuat routing, routing parameter,
+named routing dan group routing sesuai dengan
+permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan
+jelas terkait membuat routing, routing parameter,
+named routing dan group routing dalam bentuk
+laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait membuat
+routing, routing parameter, named routing dan
+group routing
+20%
+Total 100%
+
+-- 39 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+30
+ACARA 4. Named Route / Route Bernama dan Group Routing
+Pokok Bahasan : Named Route / Route Bernama dan Group Routing
+Acara Praktikum/Praktik : Minggu 2/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan dasar Routing
+2. Mahasiswa mampu memahami dan mengimplementasikan dasar Routing
+Parameter
+3. Mahasiswa mampu memahami dan mengimplementasikan Named Routing
+4. Mahasiswa mampu memahami dan mengimplementasikan Group Routing
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.017.02 Mengimplementasikan
+Pemrograman Terstruktur
+• Menggunakan tipe data dan
+control program
+• Menggunakan tipe data dan
+control program
+• Menggunakan tipe data dan
+control program
+• Menggunakan tipe data dan
+control program
+• Membuat program untuk
+akses file
+• Membuat program untuk
+akses file
+2 J.620100.018.02 Mengimplementasikan
+Pemrograman Berorientasi
+Objek
+• Membuat program
+berorientasi objek dengan
+memanfaatkan class
+• Menggunakan tipe data dan
+control program pada
+metode atau operasi dari
+suatu kelas
+• Membuat program dengan
+konsep berbasis objek
+• Membuat program object
+oriented dengan interface
+dan paket
+• Mengkompilasi Program
+c. Indikator Penilaian
+1. Mahasiswa memahami dan mengimplementasikan dasar Routing
+2. Mahasiswa memahami dan mengimplementasikan dasar Routing Parameter
+3. Mahasiswa memahami dan mengimplementasikan Named Routing
+
+-- 40 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+31
+4. Mahasiswa memahami dan mengimplementasikan Group Routing
+d. Dasar Teori
+Route bernama memungkinkan pembuatan URL atau pengalihan yang mudah untuk
+route tertentu. Anda dapat menentukan nama untuk route dengan merangkai metode
+name ke definisi route:
+Anda juga dapat menentukan nama route untuk controller:
+Route group memungkinkan kita untuk menggabungkan atribut route, seperti
+middleware, namespace atau prefix pada sebagian besar route tanpa perlu
+menentukan atribut di setiap route. Atribut bersama ditentukan dalam format array
+sebagai parameter pertama untuk metode Route::group.
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+Pada Laravel terbaru, penggunaan tanda “ / ”
+sebelum user/profile diharuskan untuk ditulis
+
+-- 41 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+32
+f. Prosedur Kerja
+1. Generate URL ke Route Bernama
+Setelah Anda menetapkan nama untuk route tertentu, Kita dapat menggunakan
+nama route tersebut saat membuat URL atau redirect URL melalui global fungsi
+route:
+Jika route bernama terdapat sebuah parameter, kita dapat menggunakan
+parameter sebagai argumen kedua ke fungsi route tersebut. Parameter yang
+diberikan secara otomatis akan dimasukkan ke dalam URL pada posisi yang benar:
+Jika kita menggunakan parameter tambahan dalam array, key / value tersebut
+secara otomatis akan ditambahkan ke string kueri URL yang dihasilkan:
+Pada Laravel terbaru, penggunaan tanda “ / ”
+sebelum user/id/profile diharuskan untuk ditulis
+
+-- 42 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+33
+2. Memeriksa Rute Saat Ini
+Jika kita ingin menentukan apakah permintaan saat ini dirutekan ke route bernama
+tertentu, kita dapat menggunakan metode named pada Route instance. Misalnya,
+kita dapat memeriksa nama rute saat ini dari route middleware:
+3. Middleware
+Untuk menerapkan middleware ke semua route dalam grup, kita dapat
+menggunakan metode middleware sebelum menentukan grup. Middleware
+dijalankan sesuai urutan yang tercantum dalam array:
+Pada Laravel terbaru, penggunaan tanda “ / ”
+sebelum user/profile diharuskan untuk ditulis
+
+-- 43 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+34
+4. Namespaces
+Kasus penggunaan umum lainnya pada group route adalah menerapkan
+namespace PHP yang sama ke grup pengontrol menggunakan metode
+namespace:
+5. Subdomain Routing
+Route Group juga dapat digunakan untuk menangani subdomain routing.
+Subdomain dapat diberi parameter route seperti URI route, memungkinkan Anda
+menangkap sebagian subdomain untuk digunakan di rute atau pengontrol Anda.
+Subdomain dapat ditentukan dengan memanggil metode domain sebelum
+menentukan grup:
+6. Route Prefixes
+Metode prefix dapat digunakan untuk awalan setiap route dalam group dengan URI
+yang diberikan. Misalnya, kita mungkin ingin memberi awalan semua URI rute
+dalam grup dengan admin:
+Pada Laravel terbaru, penggunaan tanda “ / ”
+sebelum users diharuskan untuk ditulis
+
+-- 44 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+35
+7. Route Name Prefixes
+Metode name dapat digunakan untuk awalan setiap nama route dalam group
+dengan string yang diberikan. Misalnya, kita mungkin ingin memberi awalan pada
+semua nama route yang dikelompokkan dengan admin. String yang diberikan
+diawali dengan nama route persis seperti yang ditentukan, jadi kami pasti akan
+memberikan tambahan karakter titik (.)di awalan:
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa memahami dan mengimplementasikan dasar Routing
+2. Mahasiswa memahami dan mengimplementasikan dasar Routing Parameter
+3. Mahasiswa memahami dan mengimplementasikan Named Routing
+4. Mahasiswa memahami dan mengimplementasikan Group Routing
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi
+terbaik dengan membuat routing, routing
+parameter, named routing dan group routing
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang sudah
+didapatkan terkait membuat routing, routing
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 45 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+36
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilai
+an
+parameter, named routing dan group routing yang
+sudah didapatkan dengan mengidentifikasi
+permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+Literasi Sumber referensi terkait membuat routing, routing
+parameter, named routing dan group routing dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi
+kasus terkait membuat routing, routing parameter,
+named routing dan group routing sesuai dengan
+permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan
+jelas terkait membuat routing, routing parameter,
+named routing dan group routing dalam bentuk
+laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait membuat
+routing, routing parameter, named routing dan
+group routing
+20%
+Total 100%
+
+-- 46 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+37
+ACARA 5. Membuat Model View Controller Pada Laravel (1)
+Pokok Bahasan : Membuat Model View Controller Pada Laravel
+Acara Praktikum/Praktik : Minggu 3/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Model View Controller
+(MVC) Pada Laravel
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.017.02 Mengimplementasikan
+Pemrograman Terstruktur
+• Menggunakan tipe data dan
+control program
+• Menggunakan tipe data dan
+control program
+• Menggunakan tipe data dan
+control program
+• Menggunakan tipe data dan
+control program
+• Membuat program untuk
+akses file
+• Membuat program untuk
+akses file
+2 J.620100.018.02 Mengimplementasikan
+Pemrograman Berorientasi
+Objek
+• Membuat program
+berorientasi objek dengan
+memanfaatkan class
+• Menggunakan tipe data dan
+control program pada
+metode atau operasi dari
+suatu kelas
+• Membuat program dengan
+konsep berbasis objek
+• Membuat program object
+oriented dengan interface
+dan paket
+• Mengkompilasi Program
+c. Indikator Penilaian
+1. Ketepatan menerapkan MVC pada Laravel
+d. Dasar Teori
+Model, View dan Controller atau biasa disingkat dengan MVC. MVC merupakan salah
+satu konsep pemrograman yang membagi aplikasi menjadi tiga bagian, yaitu model
+
+-- 47 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+38
+yang mengurusi interaksi antara aplikasi dan database, view yang mengurusi tampilan
+dan controller yang mengatur interaksi antara view dan model.
+Model MVC memisahkan pengelolaan database, logika dan antarmuka dalam sebuah
+aplikasi, sehingga memudahkan developer yang satu dengan yang lain untuk merawat
+suatu program atau aplikasi.
+Berikut penjelasan singkat MVC:
+● Controller laravel berada di folder app/Http/Controllers. Fungsi dari Controller
+yaitu Controller akan melakukan pemanggilan ke Model untuk mendapatkan
+data yang relevan, dan kemudian mempersiapkan data tersebut untuk
+ditampilkan. Controller juga memberikan data yang diperlukan kepada view.
+● View Laravel berada di folder resources/views. Fungsi dari View yaitu untuk
+menaruh kode tampilan ke pengguna atau User. Di file view ini lah kita letakkan
+kode html, css dan javascript bukan di controller, route atau model. File view
+bisa mengakses variabel yang dilempar dari controller action seperti pada
+bahasan Controller.Pada aplikasi Laravel baru, tersedia satu file view yaitu
+welcome.blade.php, silahkan dibuka pada resources/views/welcome.blade.php.
+File tersebut berisi kode html, css, javascript dan beberapa sintaks blade.
+view
+model
+controller
+
+-- 48 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+39
+● Khusus untuk Model tidak memiliki folder khusus, tetapi kita bisa meletakannya
+di folder app, atau di folder lainnya sesuai kebutuhan kita.
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+1. Membuat Controller
+a) Cara manual
+● Klik kanan pada folder app → Http → Controllers, pilih New File beri
+nama ManagementUserController.php
+● Kemudian isi file ManagementUserController.php seperti sintak berikut:
+
+-- 49 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+40
+b) Melalui Artisan
+● Tekan Terminal → New Terminal kemudian ketikan sintak berikut: php
+artisan make:controller DetailProfileController
+c) Membuat Controller
+● Buka folder resources → web.php untuk menambakan alamat url baru
+yang menghubungkan dengan ManagementUserController.php.
+Tambahkan sintak berikut:
+Pada Laravel terbaru, anda diharuskan
+menyesuaikan dengan syntax sebagai berikut
+namespace App\Http\Controllers;
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+class UserController extends Controller
+{
+//di sini isi controller Management user
+}
+
+-- 50 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+41
+● Buka folder app → Http → ManagementUserController.php untuk
+sintak berikut:
+● Kemudian buka web browser dan ketikkan localhost:8000/user setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan
+seperti berikut:
+● Buka folder resources → web.php untuk menambakan alamat-alamat url
+baru yang menghubungkan dengan method-method
+ManagementUserController.php tanpa mendeklarasikan banyak url.
+Tambahkan sintak berikut:
+● Fungsi resource diatas akan mengenerate route default yang dimiliki oleh
+sebuah fungsi seperti index, edit, create, store, update, show, dan destroy.
+Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut:
+php artisan route:list
+Perlu diperhatikan, untuk penggunaan Laravel terbaru,
+harus ditambahkan tanda “ / ” sebelum kata user
+Perlu diperhatikan, untuk penggunaan Laravel
+terbaru, harus ditambahkan tanda “ / ” sebelum
+kata user
+
+-- 51 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+42
+● Buka folder app → Http → ManagementUserController.php untuk
+menambakan sintak berikut ini.
+● Kemudian buka web browser dan ketikkan localhost:8000/user setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan
+seperti berikut:
+
+-- 52 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+43
+● Kemudian buka web browser dan ketikkan localhost:8000/user/create
+setelah mengaktifkan cmd php artisan serve sehingga akan muncul
+tampilan seperti berikut
+● Kemudian buka web browser dan ketikkan localhost:8000/user/1/edit
+setelah mengaktifkan cmd php artisan serve sehingga akan muncul
+tampilan seperti berikut:
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Model View Controller
+(MVC) pada Laravel.
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan MVC pada Laravel
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait penerapan MVC pada Laravel dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait penerapan MVC pada Laravel
+mengimplementasikan studi kasus
+10%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 53 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+44
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait penerapan MVC pada Laravel sesuai dengan
+permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait penerapan MVC pada Laravel dalam bentuk
+laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait penerapan MVC
+pada Laravel
+20%
+Total 100%
+
+-- 54 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+45
+ACARA 6. Membuat Model View Controller Pada Laravel (2)
+Pokok Bahasan : Membuat Model View Controller Pada Laravel
+Acara Praktikum/Praktik : Minggu 3/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Pada Laravel Mahasiswa mampu memahami dan mengimplementasikan Model
+View Controller (MVC) Pada Laravel
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.017.02 Mengimplementasikan
+Pemrograman Terstruktur
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Membuat program
+untuk akses file
+• Membuat program
+untuk akses file
+2 J.620100.018.02 Mengimplementasikan
+Pemrograman Berorientasi
+Objek
+• Membuat program
+berorientasi objek
+dengan memanfaatkan
+class
+• Menggunakan tipe data
+dan control program
+pada metode atau
+operasi dari suatu kelas
+• Membuat program
+dengan konsep berbasis
+objek
+• Membuat program
+object oriented dengan
+interface dan paket
+• Mengkompilasi Program
+c. Indikator Penilaian
+1. Ketepatan menerapkan MVC pada Laravel.
+
+-- 55 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+46
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+f. Prosedur Kerja
+1. Membuat View Sederhana
+● Klik kanan pada folder resources → views, pilih New File beri nama
+home.blade.php
+● Kemudian isi file home.blade.php seperti sintak berikut:
+
+-- 56 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+47
+● Buka folder resources
+→ web.php untuk menambakan alamat url baru yang
+menghubungkan dengan home.blade.php. Tambahkan sintak berikut:
+● Kemudian buka web browser dan ketikkan localhost:8000/home setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti
+berikut:
+2. Membuat View Blade
+● Buat folder baru pada resources 🡪 views, pilih New Folder beri nama layouts
+kemudian tambahkan file baru dengan nama app.blade.php
+● Kemudian isi file app.blade.php seperti sintak berikut:
+
+-- 57 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+48
+● Kemudian buka file home.blade.php sebelumnya rubah menjadi seperti sintak
+berikut:
+Penjelasan:
+- Directive @extends menghubungkan view ke view master.
+- Directive @section mendefinisikan sebuah bagian (section) dari isi halaman
+web,
+- Directive @yield digunakan untuk menampilkan isi dari bagian tersebut
+● Kemudian buka web browser dan ketikkan localhost:8000/home setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti
+berikut:
+
+-- 58 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+49
+3. Membuat View dengan Parameter
+● Buka file ManagementUserController.php yang telah dibikin sebelumnya dan
+rubah method index sebelumnya menjadi seperti berikut:
+● Kemudian buka file home.blade.php sebelumnya tambahkan sintak menjadi
+seperti sintak berikut:
+● Kemudian buka web browser dan ketikkan localhost:8000/user setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti
+berikut:
+
+-- 59 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+50
+4. Membuat Model Secara Manual
+● Klik kanan pada folder app, pilih New File beri nama ManagementUser.php
+● Kemudian isi file ManagementUser.php seperti sintak berikut:
+5. Membuat Model Melalui Artisan
+● Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut.
+php artisan make:model DetailProfile
+
+-- 60 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+51
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Model View Controller
+(MVC) pada Laravel.
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan MVC pada Laravel
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait penerapan MVC pada Laravel dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait penerapan MVC pada Laravel
+mengimplementasikan studi kasus
+10%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 61 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+52
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait penerapan MVC pada Laravel sesuai dengan
+permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait penerapan MVC pada Laravel dalam bentuk
+laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait penerapan MVC
+pada Laravel
+20%
+Total 100%
+
+-- 62 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+53
+ACARA 7. Menambahkan Template dengan Blade Laravel
+(Bootstrap)
+Pokok Bahasan : Menambahkan Template dengan Blade Laravel
+(Bootstrap)
+Acara Praktikum/Praktik : Minggu 4/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Menambahkan
+Template dengan Blade Laravel (Bootstrap)
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.017.02 Mengimplementasikan
+Pemrograman Terstruktur
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Membuat program
+untuk akses file
+• Membuat program
+untuk akses file
+2 J.620100.018.02 Mengimplementasikan
+Pemrograman Berorientasi
+Objek
+• Membuat program
+berorientasi objek
+dengan memanfaatkan
+class
+• Menggunakan tipe data
+dan control program
+pada metode atau
+operasi dari suatu kelas
+• Membuat program
+dengan konsep berbasis
+objek
+• Membuat program
+object oriented dengan
+interface dan paket
+• Mengkompilasi Program
+c. Indikator Penilaian
+1. Ketepatan menerapkan template dengan blade laravel
+
+-- 63 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+54
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+f. Prosedur Kerja
+1. Download template:
+https://bootstrapmade.com/content/templatefiles/Butterfly/Butterfly-bootstrap-4.zip
+2. Buka file Butterfly-bootstrap-4.zip hasil download
+3. Ekstrak folder assets ke folder BelajarLaravel Project ke dalam folder public/frontend
+(tambahkan folder baru dengan nama frontend)
+4. Buat folder baru pada BelajarLaravel Project di folder resources->view folder dengan
+nama frontend dan didalamnya dibuat folder baru lagi dengan nama layouts.
+Kemudian ekstrak file index.html yang ada pada Butterfly-bootstrap-4.zip ke folder
+
+-- 64 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+55
+yang tadi telah dibuat tadi dan diubah extensi filenya menjadi template.blade.php.
+Maka serperti berikut susunannya.
+5. Ubah file template.blade.php sehingga seperti berikut. (berikut hanya contoh,
+untuk detailnya lakukan sendiri sesuai instruksi)
+
+-- 65 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+56
+6. Perubahan yang dilakukkan yaitu menambahkan path url sesuai dengan struktur
+Laravel {{ asset(‘…’) }}. Perubahan yang wajib dilakukan yaitu untuk
+gambar/video (jpg,png,svg,ico,… dll), CSS, JavaScript(js).
+7. Tambah file pada resource 🡪 view 🡪 frontend 🡪 layouts baru dengan nama
+navbar.blade.php, kemudian pindahkan sintak yang ada pada file
+template.blade.php bagian header line 40-78 ke file navbar.blade.php. Sehingga
+dihasilkan seperti berikut.
+8. Tambah sintak template.blade.php pada bagian header line 40 yang telah
+dipindahkan tadi. Sehingga dihasilkan seperti berikut.
+9. Tambah file pada resource	
+→ view	
+→ frontend baru dengan nama
+home.blade.php, kemudian pindahkan sintak yang ada pada file
+template.blade.php bagian section dan main line 40-78 ke file home.blade.php.
+Tambahkan beberapa sintak blade sehingga dihasilkan seperti berikut.
+
+-- 66 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+57
+10. Tambah sintak template.blade.php pada bagian content line 41 yang telah
+dipindahkan tadi. Sehingga dihasilkan seperti berikut:
+11. Sehingga dihasilkan susunan folder seperti berikut.
+
+-- 67 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+58
+12. Buat folder baru pada BelajarLaravel Project di folder App->http->controllers folder
+dengan nama frontend. Tekan Terminal->New Terminal kemudian ketikan sintak
+berikut:
+php artisan make:controller HomeController
+13. Buka folder resources	
+→ web.php untuk menambakan alamat url baru yang
+menghubungkan dengan HomeController.php. Tambahkan sintak berikut:
+14. Buka folder app
+→ Http
+→ HomeController.php untuk sintak berikut:
+
+-- 68 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+59
+15. Kemudian buka web browser dan ketikkan localhost:8000/home setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti berikut:
+
+-- 69 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+60
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Menambahkan
+Template dengan Blade Laravel (Bootstrap)
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menambahkan template blade laravel
+(Bootstrap)
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait penambahan template blade laravel (Bootstrap)
+dengan mengidentifikasi permasalahan dari studi kasus
+dan mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait penambahan template blade
+laravel (Bootstrap) dalam mengimplementasikan studi
+kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait penambahan template blade laravel (Bootstrap)
+sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait penambahan template blade laravel (Bootstrap)
+dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait penambahan
+template blade laravel (Bootstrap)
+20%
+Total 100%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 70 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+61
+ACARA 8. Menambahkan Template dengan Blade Laravel
+(Bootstrap)
+Pokok Bahasan : Menambahkan Template dengan Blade Laravel
+(Bootstrap)
+Acara Praktikum/Praktik : Minggu 4/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Menambahkan
+Template dengan Blade Laravel (Bootstrap)
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.017.02 Mengimplementasikan
+Pemrograman Terstruktur
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Membuat program
+untuk akses file
+• Membuat program
+untuk akses file
+2 J.620100.018.02 Mengimplementasikan
+Pemrograman Berorientasi
+Objek
+• Membuat program
+berorientasi objek
+dengan memanfaatkan
+class
+• Menggunakan tipe data
+dan control program
+pada metode atau
+operasi dari suatu kelas
+• Membuat program
+dengan konsep berbasis
+objek
+• Membuat program
+object oriented dengan
+interface dan paket
+• Mengkompilasi Program
+c. Indikator Penilaian
+1. Ketepatan menerapkan template dengan blade laravel
+
+-- 71 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+62
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+f. Prosedur Kerja
+1. Download template:
+https://bootstrapmade.com/content/templatefiles/NiceAdmin/NiceAdmin.zip
+2. Buka file NiceAdmin.zip hasil download
+
+-- 72 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+63
+3. Ekstrak folder assets, contactform, css, fonts, img dan js ke folder BelajarLaravel
+Project ke dalam folder public/backend (tambahkan folder baru dengan nama
+backend)
+4. Buat folder baru pada BelajarLaravel Project di folder resources
+→ view folder dengan
+nama backend dan didalamnya dibuat folder baru lagi dengan nama layouts.
+Kemudian ekstrak file index.html yang ada pada NiceAdmin.zip ke folder yang tadi
+telah dibuat tadi dan diubah extensi filenya menjadi template.blade.php. Maka
+serperti berikut susunannya.
+5. Ubah file template.blade.php sehingga seperti berikut. (berikut hanya contoh,
+untuk detailnya lakukan sendiri sesuai instruksi)
+
+-- 73 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+64
+Perubahan yang dilakukkan yaitu menambahkan path url sesuai dengan struktur
+Laravel {{ asset(‘…’) }}. Perubahan yang wajib dilakukan yaitu untuk
+gambar/video (jpg,png,svg,ico,… dll), CSS, JavaScript(js).
+6. Tambah file pada resource 🡪 view 🡪 backend 🡪 layouts baru dengan nama
+sidebar.blade.php, kemudian pindahkan sintak yang ada pada file
+template.blade.php bagian sidebar line 312-390 ke file sidebar.blade.php.
+Sehingga dihasilkan seperti berikut.
+
+-- 74 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+65
+7. Tambah sintak template.blade.php pada bagian sidebar line 312 yang telah
+dipindahkan tadi. Sehingga dihasilkan seperti berikut.
+8. Tambah file pada resource 🡪 view 🡪 backend baru dengan nama
+dashboard.blade.php, kemudian pindahkan sintak yang ada pada file
+template.blade.php bagian main line 314-980 ke file dashboard.blade.php.
+Tambahkan beberapa sintak blade sehingga dihasilkan seperti berikut.
+
+-- 75 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+66
+9. Tambah sintak template.blade.php pada bagian content line 314 yang telah
+dipindahkan tadi. Sehingga dihasilkan seperti berikut.
+10. Sehingga dihasilkan susunan folder seperti berikut.
+
+-- 76 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+67
+11. Buat folder baru pada BelajarLaravel Project di folder App->http->controllers folder
+dengan nama backend. Tekan Terminal->New Terminal kemudian ketikan sintak
+berikut:
+php artisan make:controller DashboardController
+12. Buka folder resources	
+→ web.php untuk menambakan alamat url baru yang
+menghubungkan dengan DashboardController.php. Tambahkan sintak berikut:
+13. Buka folder app
+→ Http
+→ DashboardController.php untuk sintak berikut:
+
+-- 77 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+68
+14. Kemudian buka web browser dan ketikkan localhost:8000/dashboard setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti berikut:
+
+-- 78 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+69
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Menambahkan
+Template dengan Blade Laravel (Bootstrap)
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaian
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menambahkan template blade laravel
+(Bootstrap)
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait penambahan template blade laravel (Bootstrap)
+dengan mengidentifikasi permasalahan dari studi kasus
+dan mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait penambahan template blade
+laravel (Bootstrap) dalam mengimplementasikan studi
+kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait penambahan template blade laravel (Bootstrap)
+sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait penambahan template blade laravel (Bootstrap)
+dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait penambahan
+template blade laravel (Bootstrap)
+20%
+Total 100%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 79 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+70
+ACARA 9. Membuat Database dan Migration pada Laravel (1)
+Pokok Bahasan : Membuat Database dan Migration pada Laravel
+Acara Praktikum/Praktik : Minggu 5/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa dapat membuat database
+2. Mahasiswa dapat melakukan Migration dan Seeder data pada Laravel
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.017.02 Mengimplementasikan
+Pemrograman Terstruktur
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Membuat program
+untuk akses file
+• Membuat program
+untuk akses file
+2 J.620100.018.02 Mengimplementasikan
+Pemrograman Berorientasi
+Objek
+• Membuat program
+berorientasi objek
+dengan memanfaatkan
+class
+• Menggunakan tipe data
+dan control program
+pada metode atau
+operasi dari suatu kelas
+• Membuat program
+dengan konsep berbasis
+objek
+• Membuat program
+object oriented dengan
+interface dan paket
+• Mengkompilasi Program
+c. Indikator Penilaian
+1. Ketepatan membuat database
+2. Ketepatan melakukan migrasi data
+3. Ketepatan melakukan seeder data
+
+-- 80 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+71
+d. Dasar Teori
+Migration adalah suatu cara yang digunakan untuk membuat database secara langsung
+dengan mengeksekusi kode program, bukan melalui eksekusi SQL. Dengan
+menggunakan migration, dapat menggantikan kode SQL dengan kode program untuk
+membuat database. Seeder adalah fitur yang dapat digunakan untuk meinputkan data
+pada database.
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio
+6. Pulpen
+f. Prosedur Kerja
+1. Membuat database baru dengan nama db_belajarlaravel
+2. Membuka file .env pada BelajarLaravel project, ubah sintak sebagai berikut:
+
+-- 81 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+72
+DB_DATABASE isi dengan nama database yang telah di buat
+DB_USERNAME isi dengan username mysql/phpmyadmin defaultnya “root”
+DB_PASSWORD isi dengan password mysql/phpMyAdmin defaultnya kosong
+3. Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut.
+php artisan make:migration create_detail_profile_table
+4. Buka folder database
+→ Migration
+→
+2021_01_31_032440_create_detail_profile_table.php kemudian tambahkan
+sehingga sintak menjadi seperti berikut:
+
+-- 82 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+73
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa dapat membuat Database
+2. Mahasiswa dapat melakukan Migration dan Seeder data pada Laravel
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan membuat database dan melakukan migration
+data pada laravel
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait pembuatan database dan migration data pada
+laravel dengan mengidentifikasi permasalahan dari
+studi kasus dan mempertimbangkan kerumitan yang
+ada
+20%
+Literasi Sumber referensi terkait pembuatan database dan
+migration data pada laravel dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait pembuatan database dan migration data pada
+laravel sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait pembuatan database dan migration data pada
+laravel dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait pembuatan
+database dan migration data pada laravel
+20%
+Total 100%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 83 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+74
+ACARA 10. Membuat Database dan Migration pada Laravel (2)
+Pokok Bahasan : Membuat Database dan Migration pada Laravel
+Acara Praktikum/Praktik : Minggu 5/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa dapat membuat database
+2. Mahasiswa dapat melakukan Migration dan Seeder data pada Laravel
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.017.02 Mengimplementasikan
+Pemrograman Terstruktur
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Membuat program
+untuk akses file
+• Membuat program
+untuk akses file
+2 J.620100.018.02 Mengimplementasikan
+Pemrograman Berorientasi
+Objek
+• Membuat program
+berorientasi objek
+dengan memanfaatkan
+class
+• Menggunakan tipe data
+dan control program
+pada metode atau
+operasi dari suatu kelas
+• Membuat program
+dengan konsep berbasis
+objek
+• Membuat program
+object oriented dengan
+interface dan paket
+• Mengkompilasi Program
+c. Indikator Penilaian
+1. Ketepatan membuat database
+2. Ketepatan melakukan migrasi data
+3. Ketepatan melakukan seeder data
+
+-- 84 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+75
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+f. Prosedur Kerja
+1. Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut.
+php artisan migrate
+2. Setelah mengeksekusi migration yang telah dibuat maka bisa dilihat bahwa isi dari
+database db_belajarlaravel telah terisi table-table baru.
+
+-- 85 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+76
+3. Berikut detail dari table detail_profile yang telah dibuat melalui migration.
+4. Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut:
+php artisan make:seeder DetailProfileSeeder
+5. Buka folder database
+→ seeds
+→ DetailProfileSeeder.php kemudian tambahkan
+sehingga sintak menjadi seperti berikut:
+
+-- 86 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+77
+6. Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut:
+php artisan db:seed
+7. Setelah mengeksekusi seeder yang telah dibuat maka bisa dilihat bahwa isi dari
+database db_belajarlaravel telah terisi dari table detail_profile.
+
+-- 87 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+78
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa dapat membuat Database
+2. Mahasiswa dapat melakukan Migration dan Seeder data pada Laravel
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan membuat database dan melakukan migration
+data pada laravel
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait pembuatan database dan migration data pada
+laravel dengan mengidentifikasi permasalahan dari
+studi kasus dan mempertimbangkan kerumitan yang
+ada
+20%
+Literasi Sumber referensi terkait pembuatan database dan
+migration data pada laravel dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait pembuatan database dan migration data pada
+laravel sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait pembuatan database dan migration data pada
+laravel dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait pembuatan
+database dan migration data pada laravel
+20%
+Total 100%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 88 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+79
+ACARA 11. Membuat Auth Login dan Register Username Pada
+Laravel
+Pokok Bahasan : Membuat Auth Login dan Register Username Pada
+Laravel
+Acara Praktikum/Praktik : Minggu 6/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Membuat Auth Login
+Username Pada Laravel
+2. Mahasiswa mampu memahami dan mengimplementasikan Pengenalan
+Middleware
+3. Mahasiswa mampu memahami dan mengimplementasikan Middleware Lanjutan
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.017.02 Mengimplementasikan
+Pemrograman Terstruktur
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Menggunakan tipe data
+dan control program
+• Membuat program
+untuk akses file
+• Membuat program
+untuk akses file
+2 J.620100.022.02 Mengimplementasikan
+Algoritma Pemrograman
+• Menjelaskan varian dan
+invariant
+• Membuat alur logika
+pemrograman
+• Menerapkan teknik
+dasar algoritma umum
+• Menggunakan prosedur
+dan fungsi
+• Mengidentifikasikan
+kompleksitas algoritma
+c. Indikator Penilaian
+1. Ketepatan menerapkan Auth Login Username pada Laravel
+
+-- 89 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+80
+2. Ketepatan mengimplementasikan middleware pada proyek
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+Sejak Laravel 6, command untuk men-generate authentication tidak lagi bisa ditemukan
+secara default, maka kita perlu melakukan beberapa tahap konfigurasi untuk membawa
+kembali fitur ini. Pada command line, jalankan perintah ini per baris perintah.
+Fitur Authentication Username/Email
+Tiba saatnya bagi kita untuk membuat fitur sesuai dengan deskripsi yang sudah dijelaskan
+diawal, adapun migration-nya akan kita tambahkan kolom username pada table users.
+Laravel sejak awal sudah memiliki 3 buah migration dan salah satunya adalah untuk table
+users. Buka migration tersebut dan modifikasi menjadi
+
+-- 90 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+81
+● Izinkan Eloquent untuk melakukan mass assignment dengan cara, buka file
+app/User.php dan modifikasi $fillable menjadi
+● Generate struktur database-nya dengan cara menjalankan command php artisan
+migrate. Kemudian selanjutnya kita akan melakukan sedikit modifikasi pada bagian
+form login dan register.
+● Buka file resources/views/auth/login.blade.php dan ganti input email jadi username.
+● Adapun untuk proses login atau authentication, kita akan men-override fungsi login
+dari Laravel. Buka file LoginController.php dan tambahkan method login()
+
+-- 91 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+82
+● Tampilan yang akan kita dapatkan untuk halaman login akan terlihat seperti gambar
+berikut:
+Setelah Form Login perlu adanya From Registrasi, Adapun registrasinya akan mengizinkan
+dua field, yakni email dan username, sehingga pengguna bisa memasukkan informasi
+mengenai email-nya dan username-nya secara bersamaan. Lalu pada proses login
+nantinya, pengguna bisa memilih akan menggunakan email atau username. Buka file
+register.blade.php dan tambahkan kolom ini tepat diatas kolom input-an data email.
+
+-- 92 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+83
+Saatnya untuk meng-handle setiap request baik dari register maupun login. Langkah
+pertama, kita akan meng-handle request register dari user. Buka file
+RegisterController.php dan modifikasi kedua method ini dengan menambahkan username.
+Adapun tampilan yang akan kita dapatkan untuk halaman register akan terlihat seperti
+gambar berikut:
+
+-- 93 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+84
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Membuat Auth Login
+Username Pada Laravel
+2. Mahasiswa mampu memahami dan mengimplementasikan Pengenalan
+Middleware
+3. Mahasiswa mampu memahami dan mengimplementasikan Middleware Lanjutan
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaia
+n
+Penilaia
+n
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan membuat auth login username pada Laravel dan
+menerapkan middleware
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait pembuatan auth login username pada Laravel dan
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 94 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+85
+menerapkan middleware dengan mengidentifikasi
+permasalahan dari studi kasus dan mempertimbangkan
+kerumitan yang ada
+Literasi Sumber referensi terkait pembuatan auth login username
+pada Laravel dan menerapkan middleware dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait p pembuatan auth login username pada Laravel
+dan menerapkan middleware sesuai dengan
+permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait pembuatan auth login username pada Laravel dan
+menerapkan middleware dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan baik
+antar kelompok serta mampu menjawab pertanyaan atau
+sanggahan terkait pembuatan auth login username pada
+Laravel dan menerapkan middleware
+20%
+Total 100%
+
+-- 95 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+86
+ACARA 12. Pengenalan Middleware dan Middleware Lanjutan
+Pokok Bahasan : Pengenalan Middleware dan Middleware Lanjutan
+Acara Praktikum/Praktik : Minggu 6/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Membuat Auth Login
+Username Pada Laravel
+2. Mahasiswa mampu memahami dan mengimplementasikan Pengenalan
+Middleware
+3. Mahasiswa mampu memahami dan mengimplementasikan Middleware Lanjutan
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.020.02 Menggunakan SQL • Mempersiapkan
+perangkat lunak
+aplikasi data
+deskripsi/SQL
+• Menggunakan fitur
+aplikasi SQL
+• Mengisi table
+• Melakukan operasi
+relasional
+• Membuat stored
+procedure
+• Membuat function
+• Membuat triger
+• Melakukan perintah
+commit dan rollback
+2 J.620100.021.02 Menerapkan Akses Basis
+Data
+• Membuat berbagai
+operasi terhadap basis
+data
+• Membuat prosedur
+akses terhadap basis
+data
+• Membuat prosedur
+akses terhadap basis
+data
+• Menguji program basis
+data
+
+-- 96 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+87
+c. Indikator Penilaian
+1. Ketepatan menerapkan Auth Login Username pada Laravel
+2. Ketepatan mengimplementasikan middleware pada proyek
+d. Dasar Teori
+Apa itu middleware? Middleware merupakan penyedia mekanisme yang mudah untuk
+memfilter permintaan HTTP yang memasuki aplikasi Kita. Misalnya, Laravel menyertakan
+middleware yang memverifikasi bahwa pengguna aplikasi Kita telah diautentikasi. Jika
+pengguna tidak diautentikasi, middleware akan mengarahkan pengguna ke layar login.
+Namun, jika pengguna diautentikasi, middleware akan mengizinkan permintaan untuk
+melanjutkan lebih jauh ke dalam aplikasi.
+Middleware tambahan dapat ditulis untuk melakukan berbagai tugas selain otentikasi.
+Middleware CORS mungkin bertanggung jawab untuk menambahkan header yang sesuai
+ke semua respons yang keluar dari aplikasi Kita. Middleware logging mungkin mencatat
+semua permintaan yang masuk ke aplikasi Kita.
+Ada beberapa middleware yang disertakan dalam kerangka kerja Laravel, termasuk
+middleware untuk otentikasi dan perlindungan CSRF. Semua middleware ini terletak di
+direktori app/Http/Middleware
+1. Mendefinisikan Middleware
+Untuk membuat middleware baru, gunakan make:middleware artisan command:
+Perintah ini akan menempatkan Class CheckAge baru dalam direktori app/Http/
+Middleware. Di middleware ini, kami hanya akan mengizinkan akses ke route jika yang
+diberikan age lebih besar dari 200. Jika tidak, kami akan mengarahkan pengguna
+kembali ke home URI:
+
+-- 97 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+88
+Seperti yang kita lihat, jika yang diberikan age kurang dari atau sama dengan 200,
+middleware akan mengembalikan pengalihan HTTP ke klien; jika tidak, permintaan
+tersebut akan diteruskan lebih jauh ke dalam aplikasi. Untuk meneruskan permintaan
+lebih dalam ke dalam aplikasi (mengizinkan middleware untuk "meneruskan"), panggil
+$next callback dengan $request.
+Itu hal yang terbaik untuk membayangkan middleware sebagai rangkaian "layers"
+HTTP request yang harus dilalui sebelum masuk ke aplikasi kita. Setiap lapisan dapat
+memeriksa setiap request dan bahkan menolak seluruhnya.
+2. Before & After Middleware
+Apakah middleware berjalan sebelum atau sesudah permintaan tergantung pada
+middleware itu sendiri. Misalnya, middleware berikut akan melakukan beberapa tugas
+sebelum permintaan ditangani oleh aplikasi:
+
+-- 98 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+89
+Namun, middleware ini akan menjalankan tugasnya setelah permintaan ditangani
+oleh aplikasi:
+3. Registering Middleware
+a. Middleware Global
+Jika kita ingin middleware dijalankan pada setiap HTTP request ke aplikasi kita,
+daftarkan class middleware di properti $middleware dari class
+app/Http/Kernel.php.
+
+-- 99 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+90
+b. Menetapkan Middleware ke Route
+● Jika kita ingin menetapkan middleware ke route tertentu, kita harus
+menetapkan middleware key terlebih dahulu di file app/Http/Kernel.php.
+Secara default, properti $routeMiddleware class ini berisi entri untuk
+middleware yang disertakan dengan Laravel. Untuk menambahkan buatan kita
+sendiri, tambahkan ke daftar ini dan tetapkan sebagai key middleware kita:
+● Setelah middleware didefinisikan di kernel HTTP, Kita dapat menggunakan
+metode middleware untuk menetapkan middleware ke route:
+● Kita juga dapat menetapkan beberapa middleware ke route:
+● Saat menetapkan middleware, Kita juga dapat memberikan nama kelas yang
+memenuhi syarat:
+
+-- 100 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+91
+c. Grup Middleware
+● Terkadang kita mungkin ingin mengelompokkan beberapa middleware di
+bawah satu kunci untuk membuatnya lebih mudah untuk ditetapkan ke route.
+Kita dapat melakukan ini menggunakan properti $middlewareGroups HTTP
+kernel kita.
+● Laravel hadir dengan web dan api grup middleware yang berisi middleware
+umum yang mungkin ingin kita terapkan ke UI web dan route API:
+● Grup middleware dapat ditetapkan ke route dan controller actions
+menggunakan sintaks yang sama dengan middleware individual. Sekali lagi,
+grup middleware membuatnya lebih nyaman untuk menetapkan banyak
+middleware ke sebuah route sekaligus:
+
+-- 101 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+92
+4. Menyortir Middleware
+Kita mungkin memerlukan middleware untuk mengeksekusi dalam urutan tertentu
+tetapi tidak memiliki kendali atas urutannya saat ditetapkan ke route. Dalam kasus
+ini, Kita dapat menentukan prioritas middleware kita menggunakan properti
+$middlewarePriority file app/Http/Kernel.php :
+● Parameter Middleware
+Middleware juga dapat menerima parameter tambahan. Misalnya, jika aplikasi
+kita perlu memverifikasi bahwa pengguna yang diautentikasi memiliki "peran"
+tertentu sebelum melakukan tindakan tertentu, kita dapat membuat middleware
+CheckRole yang menerima nama peran sebagai argumen tambahan.
+Parameter middleware tambahan akan diteruskan ke middleware setelah
+argumen $next:
+
+-- 102 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+93
+Parameter middleware dapat ditentukan saat menentukan route dengan
+memisahkan nama middleware dan parameter dengan a :. Beberapa parameter
+harus dipisahkan dengan koma:
+● Terminable Middleware
+Terkadang middleware mungkin perlu melakukan beberapa pekerjaan setelah
+HTTP response dikirim ke browser. Jika kita menentukan metode terminate di
+middleware dan server web kita menggunakan FastCGI, metode terminate
+tersebut akan secara otomatis dipanggil setelah response dikirim ke browser:
+
+-- 103 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+94
+Metode terminate harus menerima baik request maupun response. Setelah kita
+menentukan middleware yang dapat diakhiri, kita harus menambahkannya ke
+daftar route atau middleware global dalam file app/Http/Kernel.php.
+Saat memanggil metode terminate di middleware, Laravel akan menyelesaikan
+instance baru dari middleware dari service container. Jika Kita ingin menggunakan
+instance middleware yang sama saat metode handle dan terminate dipanggil,
+daftarkan middleware dengan container menggunakan metode container
+singleton. Biasanya ini harus dilakukan dengan metode register kita
+AppServiceProvider.php:
+
+-- 104 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+95
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+-
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Membuat Auth Login
+Username Pada Laravel
+2. Mahasiswa mampu memahami dan mengimplementasikan Pengenalan
+Middleware
+3. Mahasiswa mampu memahami dan mengimplementasikan Middleware Lanjutan
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilaia
+n
+Penilaia
+n
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan membuat auth login username pada Laravel dan
+menerapkan middleware
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait pembuatan auth login username pada Laravel dan
+menerapkan middleware dengan mengidentifikasi
+permasalahan dari studi kasus dan mempertimbangkan
+kerumitan yang ada
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 105 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+96
+Literasi Sumber referensi terkait pembuatan auth login username
+pada Laravel dan menerapkan middleware dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait p pembuatan auth login username pada Laravel
+dan menerapkan middleware sesuai dengan
+permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait pembuatan auth login username pada Laravel dan
+menerapkan middleware dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan baik
+antar kelompok serta mampu menjawab pertanyaan atau
+sanggahan terkait pembuatan auth login username pada
+Laravel dan menerapkan middleware
+20%
+Total 100%
+
+-- 106 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+97
+ACARA 13. Membuat CRUD (Query Builder) (1)
+Pokok Bahasan : Membuat CRUD (Query Builder)
+Acara Praktikum/Praktik : Minggu 7/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan CRUD dengan Query
+Builder
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.020.02 Menggunakan SQL • Mempersiapkan perangkat
+lunak aplikasi data
+deskripsi/SQL
+• Menggunakan fitur aplikasi
+SQL
+• Mengisi table
+• Melakukan operasi relasional
+• Membuat stored procedure
+• Membuat function
+• Membuat triger
+• Melakukan perintah commit
+dan rollback
+2 J.620100.021.02 Menerapkan Akses Basis
+Data
+• Membuat berbagai operasi
+terhadap basis data
+• Membuat prosedur akses
+terhadap basis data
+• Membuat prosedur akses
+terhadap basis data
+• Menguji program basis data
+c. Indikator Penilaian
+1. Ketepatan memahami konsep CRUD dengan Query Builder
+2. Ketepatan membuat CRUD dengan Query Builder pada Laravel
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+
+-- 107 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+98
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio
+6. Pulpen
+f. Prosedur Kerja
+1. Persiapan Template
+● Menghapus beberapa sintak pada file pada resource → view → backend →
+dashboard bagian konten line 62-656. Kemudian setelah menghapus bagian
+konten, menghapus bagian credit line 65-75. Sehingga dihasilkan seperti berikut.
+● Merubah beberapa sintak pada file pada resource → view → backend → layout
+→ siderbar. Sehingga dihasilkan seperti berikut.
+● Menghapus beberapa sintak pada file pada resource → view → backend →
+layout → template bagian navbar line 75-270. Kemudian setelah menghapus
+
+-- 108 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+99
+bagian konten, menghapus bagian login line 89-97 dan line 93-103. Sehingga
+dihasilkan seperti berikut.
+● Menambahkan beberapa sintak pada file pada resource → view → backend →
+layout → template bagian line 36 dan line 156. Sehingga dihasilkan seperti
+berikut.
+● Kemudian buka web browser dan ketikkan localhost:8000/dashboard setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti
+berikut:
+
+-- 109 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+100
+2. Create
+● Tekan Terminal → New Terminal kemudian ketikan sintak berikut.
+php artisan make:migration create_pengalaman_kerja_table
+● Buka folder database → Migration →
+2021_03_02_070911_create_pengalaman_kerja_table.php kemudian
+tambahkan sehingga sintak menjadi seperti berikut ini.
+● Tekan Terminal → New Terminal kemudian ketikan sintak berikut.
+php artisan migrate
+● Tekan Terminal → New Terminal kemudian ketikan sintak berikut.
+php artisan make:model PengalamanKerja
+● Tekan Terminal → New Terminal kemudian ketikan sintak berikut.
+php artisan make:controller PendidikanController
+● Pindahkan file PengalamanKerjaController.php ke dalam folder backend.
+● Kemudian tambahkan sehingga sintak PengalamanKerjaController.php
+menjadi seperti berikut ini.
+
+-- 110 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+101
+● Buka folder resources → web.php untuk menambakan alamat url baru yang
+menghubungkan dengan PengalamanKerjaController.php. Tambahkan sintak
+berikut ini.
+● Membuat folder baru pada resources → views → backend dengan nama
+pengalaman_kerja, kemudian buat file blade baru dengan nama index.blade.php
+pada folder pengalaman_kerjayang telah dibuat sebelumnya. Tambahkan sintak
+berikut ini.
+
+-- 111 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+102
+● Membuat file blade baru dengan nama create.blade.php pada folder
+pengalaman_kerja. Tambahkan sintak berikut ini.
+
+-- 112 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+103
+
+-- 113 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+104
+● Kemudian buka web browser dan ketikkan localhost:8000/pengalaman_kerja
+setelah mengaktifkan cmd php artisan serve sehingga akan muncul tampilan
+seperti berikut:
+
+-- 114 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+105
+
+-- 115 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+106
+3. Read
+● Menambahkan sintak pada PengalamanKerjaController.php menjadi seperti
+berikut:
+● Kemudian menambahkan beberapa sintak di index.blade.php line 31 pada folder
+Pengalaman Kerja. Tambahkan sintak berikut ini.
+● Kemudian buka web browser dan ketikkan localhost:8000/pengalaman_kerja
+setelah mengaktifkan cmd php artisan serve sehingga akan muncul tampilan
+seperti berikut:
+
+-- 116 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+107
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan CRUD dengan Query
+Builder
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan CRUD dengan Query Builder
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan CRUD dengan Query Builder yang
+sudah didapatkan dengan mengidentifikasi
+permasalahan dari studi kasus dan mempertimbangkan
+kerumitan yang ada
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 117 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+108
+Literasi Sumber referensi terkait menerapkan CRUD dengan
+Query Builder dalam mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan CRUD dengan Query Builder sesuai
+dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan CRUD dengan Query Builder dalam
+bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait menerapkan CRUD
+dengan Query Builder
+20%
+Total 100%
+
+-- 118 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+109
+ACARA 14. Membuat CRUD (Query Builder) (2)
+Pokok Bahasan : Membuat CRUD (Query Builder)
+Acara Praktikum/Praktik : Minggu 7/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan CRUD dengan Query
+Builder
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.024.02 Melakukan Migrasi Ke
+Teknologi Baru
+• Melakukan evaluasi
+teknologi terkini
+• Menggunakan fungsi- fungsi
+terkini
+2 J.620100.025.02 Melakukan Debugging • Mempersiapkan kode
+program
+• Melakukan debugging
+• Memperbaiki program
+3 J.620100.030.02 Menerapkan Pemrograman
+Multimedia
+• Menjelaskan kebutuhan
+platform
+• Mempersiapkan bahasa
+pengolahan multimedia
+• Menggunakan syntax
+khusus multimedia
+• Menggunakan statement
+• Menetapkan kompatibilitas
+dari hardware dan software
+4 J.620100.024.02 Melakukan Migrasi Ke
+Teknologi Baru
+• Mengevaluasi kesesuaian
+kode dengan spesifikasinya
+• Memperbaiki kode sesuai
+dengan coding- guidelines
+dan best- practices
+• Membuat pengecualian
+penulisan kode terhadap
+coding- guidelines
+c. Indikator Penilaian
+1. Ketepatan memahami konsep CRUD dengan Query Builder
+2. Ketepatan membuat CRUD dengan Query Builder pada Laravel
+d. Dasar Teori
+-
+
+-- 119 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+110
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio
+6. Pulpen
+f. Prosedur Kerja
+1. Update
+● Menambahkan sintak pada PengalamanKerjaController.php menjadi seperti
+berikut ini.
+● Menambahkan beberapa sintak di index.blade.php line 67 pada folder
+Pendidikan. Tambahkan sintak berikut ini
+● Menambahkan beberapa sintak di create.blade.php pada folder Pendidikan.
+Tambahkan sintak berikut ini
+
+-- 120 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+111
+● Kemudian buka web browser dan ketikkan localhost:8000/pengalaman_kerja
+setelah mengaktifkan cmd php artisan serve sehingga akan muncul tampilan
+seperti berikut:
+
+-- 121 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+112
+2. Delete
+● Menambahkan sintak pada PengalamanKerjaController.php menjadi seperti
+berikut:
+● Menambahkan beberapa sintak di index.blade.php pada folder Pengalaman kerja.
+Tambahkan sintak berikut:
+
+-- 122 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+113
+● Kemudian buka web browser dan ketikkan localhost:8000/pengalaman_kerja
+setelah mengaktifkan cmd php artisan serve sehingga akan muncul tampilan
+seperti berikut:
+
+-- 123 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+114
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan CRUD dengan Query
+Builder
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan CRUD dengan Query Builder
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan CRUD dengan Query Builder yang
+sudah didapatkan dengan mengidentifikasi
+permasalahan dari studi kasus dan mempertimbangkan
+kerumitan yang ada
+20%
+Literasi Sumber referensi terkait menerapkan CRUD dengan
+Query Builder dalam mengimplementasikan studi kasus
+10%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 124 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+115
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan CRUD dengan Query Builder sesuai
+dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan CRUD dengan Query Builder dalam
+bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait menerapkan CRUD
+dengan Query Builder
+20%
+Total 100%
+
+-- 125 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+116
+ACARA 15. Membuat CRUD (Query Eloquent) (1)
+Pokok Bahasan : Membuat CRUD (Query Eloquent)
+Acara Praktikum/Praktik : Minggu 9/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan CRUD dengan Query
+Eloquent
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.024.02 Melakukan Migrasi Ke
+Teknologi Baru
+• Melakukan evaluasi
+teknologi terkini
+• Menggunakan fungsi- fungsi
+terkini
+2 J.620100.025.02 Melakukan Debugging • Mempersiapkan kode
+program
+• Melakukan debugging
+• Memperbaiki program
+3 J.620100.030.02 Menerapkan Pemrograman
+Multimedia
+• Menjelaskan kebutuhan
+platform
+• Mempersiapkan bahasa
+pengolahan multimedia
+• Menggunakan syntax
+khusus multimedia
+• Menggunakan statement
+• Menetapkan kompatibilitas
+dari hardware dan software
+4 J.620100.024.02 Melakukan Migrasi Ke
+Teknologi Baru
+• Mengevaluasi kesesuaian
+kode dengan spesifikasinya
+• Memperbaiki kode sesuai
+dengan coding- guidelines
+dan best- practices
+• Membuat pengecualian
+penulisan kode terhadap
+coding- guidelines
+c. Indikator Penilaian
+1. Ketepatan memahami konsep CRUD dengan Query Eloquent
+2. Ketepatan membuat CRUD dengan Query Eloquent pada Laravel
+d. Dasar Teori
+-
+
+-- 126 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+117
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio
+6. Pulpen
+f. Prosedur Kerja
+1. Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut.
+php artisan make:migration create_pendidikan_table
+2. Buka folder database	
+→ Migration	
+→
+2021_02_14_044930_create_pendidikan_table.php kemudian tambahkan
+sehingga sintak menjadi seperti berikut:
+3. Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut.
+php artisan migrate
+4. Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut.
+php artisan make:model Pendidikan
+
+-- 127 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+118
+5. Tekan Terminal
+→ New Terminal kemudian ketikan sintak berikut.
+php artisan make:controller PendidikanController
+6. Pindahkan file PengalamanKerjaController.php ke dalam folder backend.
+7. Kemudian tambahkan sehingga sintak PendidikanController.php menjadi seperti
+berikut ini.
+8. Buka folder resources	
+→ web.php untuk menambakan alamat url baru yang
+menghubungkan dengan PendidikanController.php. Tambahkan sintak berikut ini.
+9. Membuat folder baru pada resources
+→ views
+→ backend dengan nama Pendidikan,
+kemudian buat file blade baru dengan nama index.blade.php pada folder Pendidikan
+yang yang telah dibuat sebelumnya. Tambahkan sintak berikut ini.
+
+-- 128 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+119
+10. Membuat file blade baru dengan nama create.blade.php pada folder Pendidikan.
+Tambahkan sintak berikut ini.
+
+-- 129 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+120
+
+-- 130 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+121
+11. Kemudian buka web browser dan ketikkan localhost:8000/pendidikan setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti
+berikut:
+
+-- 131 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+122
+12. Menambahkan sintak pada PendidikanController.php menjadi seperti berikut:
+
+-- 132 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+123
+13. Kemudian menambahkan beberapa sintak di index.blade.php line 31 pada folder
+Pendidikan. Tambahkan sintak berikut:
+
+-- 133 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+124
+14. Kemudian buka web browser dan ketikkan localhost:8000/pendidikan setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti berikut:
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan CRUD dengan Query
+Eloquent
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 134 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+125
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan CRUD dengan Query Eloquent
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan CRUD dengan Query Eloquent yang
+sudah didapatkan dengan mengidentifikasi
+permasalahan dari studi kasus dan mempertimbangkan
+kerumitan yang ada
+20%
+Literasi Sumber referensi terkait menerapkan CRUD dengan
+Query Eloquent dalam mengimplementasikan studi
+kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan CRUD dengan Query Eloquent
+sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan CRUD dengan Query Eloquent
+dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait menerapkan CRUD
+dengan Query Eloquent
+20%
+Total 100%
+
+-- 135 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+126
+ACARA 16. Membuat CRUD (Query Eloquent) (2)
+Pokok Bahasan : Membuat CRUD (Query Eloquent)
+Acara Praktikum/Praktik : Minggu 9/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan CRUD dengan Query
+Eloquent
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+
+-- 136 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+127
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan memahami konsep CRUD dengan Query Eloquent
+2. Ketepatan membuat CRUD dengan Query Eloquent pada Laravel
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio
+6. Pulpen
+f. Prosedur Kerja
+1. Menambahkan sintak pada PendidikanController.php menjadi seperti berikut:
+2. Menambahkan beberapa sintak di index.blade.php line 67 pada folder Pendidikan.
+Tambahkan sintak berikut ini
+3. Menambahkan beberapa sintak di create.blade.php pada folder Pendidikan.
+Tambahkan sintak berikut ini
+
+-- 137 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+128
+4. Kemudian buka web browser dan ketikkan localhost:8000/pendidikan setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti berikut:
+
+-- 138 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+129
+5. Menambahkan sintak pada PendidikanController.php menjadi seperti berikut ini.
+
+-- 139 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+130
+6. Menambahkan beberapa sintak di index.blade.php pada folder Pendidikan.
+Tambahkan sintak berikut ini
+7. Kemudian buka web browser dan ketikkan localhost:8000/pendidikan setelah
+mengaktifkan cmd php artisan serve sehingga akan muncul tampilan seperti berikut:
+
+-- 140 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+131
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan CRUD dengan Query
+Eloquent
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan CRUD dengan Query Eloquent
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan CRUD dengan Query Eloquent yang
+sudah didapatkan dengan mengidentifikasi
+permasalahan dari studi kasus dan mempertimbangkan
+kerumitan yang ada
+20%
+Literasi Sumber referensi terkait menerapkan CRUD dengan
+Query Eloquent dalam mengimplementasikan studi
+kasus
+10%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 141 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+132
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan CRUD dengan Query Eloquent
+sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan CRUD dengan Query Eloquent
+dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait menerapkan CRUD
+dengan Query Eloquent
+20%
+Total 100%
+
+-- 142 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+133
+ACARA 17. Session dan Request
+Pokok Bahasan : Session fan Request
+Acara Praktikum/Praktik : Minggu 10/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Session
+2. Mahasiswa mampu memahami dan mengimplementasikan Request
+3. Mahasiswa mampu memahami dan mengimplementasikan Validation Form
+4. Mahasiswa mampu memahami dan mengimplementasikan Error Handling
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+
+-- 143 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+134
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan dalam membuat Session
+2. Ketepatan dalam membuat Request
+3. Ketepatan dalam membuat Validation Form
+4. Ketepatan dalam membuat Error Handling
+d. Dasar Teori
+Seperti yang sudah kita ketahui tentang session pada saat kita belajar PHP dasar dulu.
+Session merupakan data yang bersifat sementara. data session di simpan pada server.
+salah satu contoh penggunaan session yang pasti sudah umum adalah untuk membuat
+proses login dan pengecekan login.
+Kali ini kita akan belajar cara membuat session dengan laravel, menghapus
+session, dan menampilkan isi session.
+1. Membuat Session
+● Membuat controller SessionController
+
+-- 144 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+135
+● Buat route create session
+● Buat function create dengan kode session berikut.
+• Jalankan http://127.0.0.1:8000/session/create dan keluar pesan session
+ditambahkan.
+2. Menampilkan Session
+• Buat route show session
+
+-- 145 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+136
+• Buat function show dengan kode session berikut.
+• Jalankan http://127.0.0.1:8000/session/show dan nama session yang
+ditambahkan sebelumnya.
+3. Menghapus Session
+● Buat route delete session
+● Buat function delete dengan kode delete session berikut.
+
+-- 146 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+137
+● Jalankan http://127.0.0.1:8000/session/delete dan nama session yang
+dihapuskan dari session nama.
+Jika sebelumnya saat kita belajar PHP, ada yang namanya GET dan POST untuk menerima
+atau menangkap data. Maka di Laravel juga sama. Ada istilah yang di sebut dengan
+request pada laravel. maksud nya juga sama, ada proses menerima atau menangkap data
+dari inputan POST, dan ada juga jenis proses penengkapan dari URL.
+1. Menangkap Data Melalui URI
+● Parameter Variable
+Dan buat route berikut pada route laravel (web.php).
+Jadi di sini kita membuat route baru, yaitu pada parameter pertama kita buat
+dengan "pegawai" dan parameter kedua kita menangkap datanya dengan
+menuliskan syntax "{nama}" untuk penamaan nya bebas teman-teman bisa
+menyesuaikan sendiri.
+Jadi pada saat kita mengakses 127.0.0.1:8000/pegawai/blablabla, maka akan
+dijalankan method index pada controller PegawaiController. Jadi untuk menangkap
+data dari route tadi ( {nama} ), tinggal kita tangkap di method dengan menuliskan
+variabel nama dalam parameter method nya (index).
+
+-- 147 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+138
+Jalankan php artisan serve dan buka url 127.0.0.1:8000/pegawai/polije di browser.
+● Segment Variable
+Ubah function index dengan kode berikut:
+
+-- 148 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+139
+Kemudian buka url 127.0.0.1:8000/pegawai/polije maka akan menampilkan
+"polije". variable dari segment ke 2, sedangkan segment ke 1 akan menampilkan
+"pegawai".
+2. Menangkap Data Melalui Inputan
+Setelah kita belajar cara menangkap data dari url di sub judul sebelumnya, sekarang kita
+akan belajar menangkap data yang dikirimkan dari form input menggunakan form method
+post dan get. Buatlah route untuk Formulir.
+Kita menggunakan method Route::post pada route "formulir/proses" ini kita akan
+menangkap data post dari form. Kemudian tambahkan function formulir dan proses pada
+controller PegawaiController.
+● Buatlah View dengan dua input dan satu button, berikut contoh kode html View.
+
+-- 149 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+140
+● Jalankan 127.0.0.1:8000/formulir di browser dan masukkan isian pada input
+● Setelah menekan tombol Simpan maka akan tampil hasil dari Input
+
+-- 150 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+141
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+-
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Session
+2. Mahasiswa mampu memahami dan mengimplementasikan Request
+3. Mahasiswa mampu memahami dan mengimplementasikan Validation Form
+4. Mahasiswa mampu memahami dan mengimplementasikan Error Handling
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilaia
+n
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan session, request, validation form dan
+error handling
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan session, request, validation form dan
+error handling yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 151 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+142
+Literasi Sumber referensi terkait menerapkan session, request,
+validation form dan error handling dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan session, request, validation form dan
+error handling sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan session, request, validation form dan
+error handling dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan baik
+antar kelompok serta mampu menjawab pertanyaan atau
+sanggahan terkait menerapkan session, request,
+validation form dan error handling
+20%
+Total 100%
+ACARA 18. Validation Form dan Error Handling
+Pokok Bahasan : Validation Form dan Error Handling
+Acara Praktikum/Praktik : Minggu 10/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Session
+2. Mahasiswa mampu memahami dan mengimplementasikan Request
+3. Mahasiswa mampu memahami dan mengimplementasikan Validation Form
+4. Mahasiswa mampu memahami dan mengimplementasikan Error Handling
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+
+-- 152 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+143
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan dalam membuat Session
+2. Ketepatan dalam membuat Request
+3. Ketepatan dalam membuat Validation Form
+4. Ketepatan dalam membuat Error Handling
+d. Dasar Teori
+Misalnya kita akan membuat pengaturan bahwa form tertentu wajib diisi atau misalnya
+karakter yang dimasukkan harus lebih dari 10 karakter, maksimal karakter yang bisa di
+input misalnya 20 dan lain-lain. Ada banyak sekali validasi yang bisa kita buat dengan
+laravel. karena laravel telah menyediakan berbagai jenis validasi yang bisa kita gunakan .
+Kita akan memfungsikan route /formulir dan /formulir/proses yang sebelumnya
+dengan menambahkan form validation pada prosesnya. Buka kembali controller pada
+PegawaiController dengan function formulir dan proses.
+Kita perbaharui tampilan view dengan bootstrap supaya bisa menampilan pesan error yang
+bagus ketika syarat validasi tidak terpenuhi.
+
+-- 153 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+144
+Buka 127.0.0.1:8000/formulir di browser kemudian isi form dengan isian yang tidak sesuai
+dengan syarat validasi misalkan nama diisi 3 karakter dan alamat dikosongkan, maka akan
+memberikan pesan validasi kesalahan seperti pada gambar berikut.
+
+-- 154 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+145
+Mengubah Pesan Error Validasi Laravel
+Kita juga bisa custom pesan error yang ditampilkan. Caranya buat variabel dan isi array
+seperti berikut di dalamnya dan nama variabel nya isikan ke parameter ke tiga dalam
+fungsi validate(). seperti contoh berikut.
+Maka ketika isian yang tidak sesuai dengan syarat validasi, akan menampilkan pesan
+sesuai message yang ditentukan.
+
+-- 155 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+146
+Beberapa Opsi Validasi Form Pada Laravel
+Berikut ini beberapa validasi yang paling sering dibutuhkan. Selengkapnya bisa
+membaca dokumentasi dari Laravel
+required membuat form wajib isi
+min:10 membuat minimal karakter yang diinput
+max:10 membuat maksimal karakter yang boleh diinput
+alpha hanya boleh menginput huruf
+numeric hanya boleh menginput angka
+alpha_nu
+m
+hanya boleh menginput angka dan huruf ( !@#$%%^&* dan lain-lain tidak
+diperbolehkan )
+bail berhenti menjalankan validasi selanjutnya jika validasi sebelumnya gagal
+(error)
+email hanya boleh menginput email
+Laravel sudah menyediakan fitur atau konfigurasi yang bisa kita lakukan untuk menangani
+segala jenis error. dan penanganan error pada laravel ini akan kita bahas pengertian dan
+cara-caranya pada tutorial ini.
+Pada saat kita sedang mengerjakan sebuah project aplikasi, jika ada kesalahan code atau
+error yang terjadi, tentu kita ingin error yang terjadi tersebut terlihat. Sehingga dengan
+melihat pesan error tersebut kita bisa mengetahui pada bagian mana saja yang terdapat
+error. Sehingga kita bisa dengan mudah menemukan bug tersebut dan memperbaikinya.
+Tapi, pada saat proyek aplikasi kita sudah dideploy dan sudah online, alangkah lebih
+baiknya error tersebut tidak terlihat pada bagian front-end. karena pasti kita tidak ingin
+ada error yang terlihat ke pengguna pada saat pengguna menggunakan aplikasi yang kita
+buat.
+Error dan Logging Laravel
+
+-- 156 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+147
+Nah, laravel sudah menyediakan konfigurasi ini. konfigurasi untuk menyembunyikan dan
+menampilkan error. konfigurasi error pada laravel ada pada file .env.
+Cari bagian APP_DEBUG, dan atur dengan true atau false. secara default pengaturannya
+adalah true. sehingga error yang terjadi bisa terlihat.
+Jika project laravel kita sudah selesai dan sudah siap di online-kan, ada baiknya untuk
+mengubah pengaturan APP_DEBUG menjadi false. agar error tidak lagi terlihat ke
+pengguna.
+Bukan berarti dengan menyembunyikan error laravel ini kita tidak bisa lagi melihat error
+pada aplikasi kita.
+Bisa, kita bisa melihatnya pada file log yang dibuat otomatis oleh laravel. letaknya ada
+pada folder storage/logs.
+Laravel akan membuat file-file log dan mengisinya dengan error-error atau proses yang
+terjadi. dan dipisahkan berdasarkan tanggal. sehingga lebih mudah kita analisa.
+Kita buat contohnya ya, sekarang ubah pengaturan APP_DEBUG menjadi false. sehingga
+error tidak lagi terlihat. Selanjutnya buat route untuk percobaan.
+route yang kita buat ini kita perintahkan untuk mengakses method index() dalam
+controller CobaController.php. tapi controllernya JANGAN dibuat. karena pura-puranya
+kita lupa membuat controller tersebut sehingga error. sekarang jalankan project .
+127.0.0.1:8000/cobaerror di browser.
+lihat hasilnya, yang seharusnya terlihat pesan error. tapi karena kita mengatur false pada
+APP_DEBUG, jadinya error tidak terlihat. tapi diganti dengan halaman error 500. Untuk
+
+-- 157 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+148
+melihat error nya pada log, silahkan teman-teman buka folder storage/logs. lihat file log
+dengan format tanggal hari ini.
+Menampilkan Pesan Error Laravel
+Untuk menampilkan pesan error pada laravel, kita bisa gunakan method abort(). dan isi
+dengan nomor error yang ingin digunakan. misalnya 404, 403, 500 dan lain-lain.
+● 404 = Error karena halaman tidak ditemukan
+● 403 = Error karena hak akses (forbidden)
+● 500 = Error karena ada kesalahan pada server/code
+berikut ini contoh menampilkan pesan error pada laravel. method ini bisa teman-teman
+terapkan langsung pada route atau controller. buat contoh route seperti berikut.
+Lalu buat controller dengan kode berikut
+
+-- 158 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+149
+Kemudian buka 127.0.0.1:8000/cobaerror di browser. Jika segment ke 2 kosong maka
+keluar halaman 404 Not Found.
+Dan dilanjutkan dengan memberikan variable pada segment ke 2.
+
+-- 159 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+150
+Anda bisa mencoba dengan kode error lainnya selain 404, bisa 403 atau 500 atau kode
+lainnya.
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+-
+g. Hasil dan Pembahasan
+Format Laporan
+Kertas A4
+Format *.pdf
+Struktur Laporan: Cover, Pendahuluan, Hasil Praktik, Kesimpulan
+dan Daftar Pustaka
+Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu Ke-X
+Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_KHAFID.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 160 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+151
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Session
+2. Mahasiswa mampu memahami dan mengimplementasikan Request
+3. Mahasiswa mampu memahami dan mengimplementasikan Validation Form
+4. Mahasiswa mampu memahami dan mengimplementasikan Error Handling
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilaia
+n
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan session, request, validation form dan
+error handling
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan session, request, validation form dan
+error handling yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait menerapkan session, request,
+validation form dan error handling dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan session, request, validation form dan
+error handling sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan session, request, validation form dan
+error handling dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan baik
+antar kelompok serta mampu menjawab pertanyaan atau
+sanggahan terkait menerapkan session, request,
+validation form dan error handling
+20%
+Total 100%
+
+-- 161 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+152
+ACARA 19. File Upload dan Manipulasi Gambar
+Pokok Bahasan : File Upload dan Manipulasi Gambar
+Acara Praktikum/Praktik : Minggu 11/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan File Upload
+2. Mahasiswa mampu memahami dan mengimplementasikan Manipulasi Gambar
+3. Mahasiswa mampu memahami dan mengimplementasikan Multiple Upload
+dengan Dropzone
+4. Mahasiswa mampu memahami dan mengimplementasikan Upload File Dokumen
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+
+-- 162 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+153
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan dalam melakukan File Upload
+2. Ketepatan dalam melakukan Manipulasi Gambar
+3. Ketepatan dalam melakukan Multiple Upload dengan Dropzone
+4. Ketepatan dalam melakukan Upload File Dokumen
+d. Dasar Teori
+Pembahasan kali ini kita akan belajar membuat upload file dengan laravel. baik itu
+membuat upload file gambar, file excel (.csv, .xls, xlsx), file .txt, file word, file zip dan file
+lainnya. Namun kali ini, kita akan berfokus pada file gambar saja dan nama file akan
+disimpan di database.
+1. Langkah pertama kita tentukan terlebih dahulu route yang akan dibuat untuk
+menampilkan form upload dan proses upload.
+2. Buatlah controller UploadController dengan artisan
+
+-- 163 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+154
+3. Buatlah view untuk menampilkan form upload dengan nama upload.blade.php, kita
+tambahkan bootstrap agar tampilan lebih menarik.
+
+-- 164 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+155
+4. Kembali controller masukkan perintah file upload gambar pada funtion upload dan
+proses upload.
+
+-- 165 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+156
+5. Perhatikan pada form upload yang kita buat di atas, form ini akan diproses pada route
+“/upload/proses” melalui route name upload.prose seperti yang kita buat pada routes
+sebelumnya. kemudian kita buat dengan method POST, dan jangan lupa “enctype” nya
+karena enctype wajib di tuliskan jika kita ingin membuat upload file.
+6. Jalankan php artisan serve
+7. Buka 127.0.0.1:8000/upload di browser
+
+-- 166 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+157
+8. Pilih gambar dengan menekan tombol browse...
+9. Keluar alert jika terjadi error.
+10. Jika berhasil di upload
+11. Setelah di upload File pindah ke folder Public
+
+-- 167 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+158
+Laravel sudah menyediakan package untuk melakukan manipulasi image dengan mudah.
+Pada saat pembuatan program ada kalanya kita membutuhkan fungsi-funsgsi untuk
+memanipulasi gambar seperti melakukan resize, mengubah kualitas gambar untuk
+efisiensi, memasukkan watermark, dan lain sebagainya. Cara memanipulasi gambar
+tersebut sudah terdapat pada package Intervention Image yang seperti biasanya dapat
+diinstall pada laravel dengan menggunakan composer.
+12. Pertama install Intervention Image melalui composer
+13. Setelah instalasi selesai, tambahkan kode konfigurasi berikut pada bagian provider
+di config/app.php
+14. kode berikut pada bagian aliases.
+15. Dengan memanfaatkan file controller UploadController sebelumnya pada
+pembahasan 10/1, tambahkan satu function upload_resize(), yaitu kita akan
+memanfaatkan fungsi merubah ukuran gambar sebelum diupload.
+16. Tambahkan alias yang kita buat tadi diatas controller sebelum function
+
+-- 168 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+159
+17. Silahkan baca komen pada setiap kode berikut untuk memahami proses upload.
+18. Buat route untuk menuju ke fuction resize_upload
+
+-- 169 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+160
+19. Ubah action pada form upload di view.
+20. Tambahkan kode alert ini diatas input
+21. Jalankan php artisan serve
+22. Buka 127.0.0.1:8000/upload di browser
+23. Pilih gambar dengan menekan tombol browse...
+
+-- 170 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+161
+24. Jika berhasil di upload
+25. Setelah di upload File pindah ke folder yang di tentukan sebelumnya yaitu
+public/img/logo. Pastikan resolusi gambar adalah 200x200
+
+-- 171 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+162
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+-
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan File Upload
+2. Mahasiswa mampu memahami dan mengimplementasikan Manipulasi Gambar
+3. Mahasiswa mampu memahami dan mengimplementasikan Multiple Upload
+dengan Dropzone
+4. Mahasiswa mampu memahami dan mengimplementasikan Upload File Dokumen
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penil
+aian
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan file upload, manipulasi gambar,
+multiple upload dengan dropzone, dan upload file
+dokumen
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan file upload, manipulasi gambar,
+multiple upload dengan dropzone, dan upload file
+dokumen yang sudah didapatkan dengan
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 172 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+163
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+Literasi Sumber referensi terkait menerapkan file upload,
+manipulasi gambar, multiple upload dengan dropzone,
+dan upload file dokumen dalam mengimplementasikan
+studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan file upload, manipulasi gambar,
+multiple upload dengan dropzone, dan upload file
+dokumen sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan file upload, manipulasi gambar,
+multiple upload dengan dropzone, dan upload file
+dokumen dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait menerapkan file
+upload, manipulasi gambar, multiple upload dengan
+dropzone, dan upload file dokumen
+20%
+Total 100%
+
+-- 173 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+164
+ACARA 20. Multiple Upload dengan Dropzone dan Upload File
+Dokumen
+Pokok Bahasan : Multiple Upload dengan Dropzone dan Upload File
+Dokumen
+Acara Praktikum/Praktik : Minggu 11/2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan File Upload
+2. Mahasiswa mampu memahami dan mengimplementasikan Manipulasi Gambar
+3. Mahasiswa mampu memahami dan mengimplementasikan Multiple Upload
+dengan Dropzone
+4. Mahasiswa mampu memahami dan mengimplementasikan Upload File Dokumen
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+
+-- 174 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+165
+• Membuat modul
+visualisasi penggunaan
+resources
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan dalam melakukan File Upload
+2. Ketepatan dalam melakukan Manipulasi Gambar
+3. Ketepatan dalam melakukan Multiple Upload dengan Dropzone
+4. Ketepatan dalam melakukan Upload File Dokumen
+d. Dasar Teori
+Dropzone hadir sebagai salah satu library yang cukup populer dalam menyediakan fungsi
+drag & drop file uploads beserta image previews. Mari ikuti langkah penggunaannya
+pada file multiple upload.
+1. Tambahkan route baru.
+2. Tambahkan function dropzone dan dropzone_store
+
+-- 175 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+166
+3. Buat view tampilan upload file dengan dropzone
+4. Tambahkan Konfigurasi Javascript dropzone diatas penutup tag </body>
+
+-- 176 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+167
+5. Buka http://127.0.0.1:8000/dropzone di browser, kemudian drag dan drop gambar
+yang akan di unggah lalu tekan tombol upload
+6. Setelah file berhasil di upload file gambar berada di folder public/img/dropzone
+
+-- 177 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+168
+Selain file image atau gambar, file lain seperti dokumen bisa juga di upload dengan
+memberi batasan file type yang akan di upload, sebagai contoh kita akan mengupload file
+PDF, mari kita coba dengan menggunakan dropzone.
+7. Buat route baru untuk upload file
+8. Buat controller pdf_upload dan pdf_store
+9. Buat view tampilan upload file PDF dengan dropzone
+
+-- 178 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+169
+10. Tambahkan Konfigurasi Javascript dropzone diatas penutup tag </body>
+
+-- 179 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+170
+11. Buka http://127.0.0.1:8000/pdf_upload di browser, kemudian drag dan drop pdf
+yang akan di unggah lalu tekan tombol upload
+12. Setelah file PDF berhasil di upload, file PDF berada pada folder
+public/pdf/dropzone
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+-
+
+-- 180 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+171
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan File Upload
+2. Mahasiswa mampu memahami dan mengimplementasikan Manipulasi Gambar
+3. Mahasiswa mampu memahami dan mengimplementasikan Multiple Upload
+dengan Dropzone
+4. Mahasiswa mampu memahami dan mengimplementasikan Upload File Dokumen
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan file upload, manipulasi gambar,
+multiple upload dengan dropzone, dan upload file
+dokumen
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan file upload, manipulasi gambar,
+multiple upload dengan dropzone, dan upload file
+dokumen yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait menerapkan file upload,
+manipulasi gambar, multiple upload dengan dropzone,
+dan upload file dokumen dalam mengimplementasikan
+studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan file upload, manipulasi gambar,
+multiple upload dengan dropzone, dan upload file
+dokumen sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan file upload, manipulasi gambar,
+multiple upload dengan dropzone, dan upload file
+dokumen dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 181 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+172
+pertanyaan atau sanggahan terkait menerapkan file
+upload, manipulasi gambar, multiple upload dengan
+dropzone, dan upload file dokumen
+Total 100%
+
+-- 182 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+173
+ACARA 21. API (Application Programming Interface) (1)
+Pokok Bahasan : API (Application Programming Interface)
+Acara Praktikum/Praktik : Minggu 12/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan API (Application
+Programming Interface)
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+
+-- 183 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+174
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan menerapkan API Post
+2. Ketepatan menerapkan API Get
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+1. Tekan Terminal → New Terminal kemudian ketikan sintak berikut.
+php artisan make:controller ApiPendidikanController
+2. Pindahkan file ApiPengalamanKerjaController.php ke dalam folder backend.
+3. Kemudian tambahkan sehingga sintak ApiPendidikanController.php menjadi
+seperti berikut ini.
+4. Buka folder resources → api.php untuk menambakan alamat url baru yang
+menghubungkan dengan ApiPendidikanController.php. Tambahkan sintak berikut
+ini.
+
+-- 184 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+175
+5. Menguji hasil API yang telah dibuat menggunakan POSTMAN, buka url berikut :
+https://identity.getpostman.com/signup?continue=https%3A%2F%2Fgo.postman.co
+%2Fbuild
+6. Login menggunakan akun yang telah didaftarkan
+7. Pilih workspaces kemudian tekan “+”
+8. Masukkan url “localhost:8000/api/api_pendidikan” menggunakan method GET
+kemudian tekan Send dan akan didapatkan data Pendidikan
+
+-- 185 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+176
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan API (Application
+Programming Interface)
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan API
+10%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 186 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+177
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait penerapan API yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait penerapan API dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait penerapan API sesuai dengan permasalahan
+yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait penerapan API dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait penerapan API
+20%
+Total 100%
+
+-- 187 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+178
+ACARA 22. API (Application Programming Interface) (2)
+Pokok Bahasan : API (Application Programming Interface)
+Acara Praktikum/Praktik : Minggu 12/3
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan API (Application
+Programming Interface)
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+
+-- 188 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+179
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan menerapkan API Post
+2. Ketepatan menerapkan API Get
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+1. Menambahkan beberapa sintak pada ApiPendidikanController.php seperti berikut
+ini.
+2. Masukkan url “localhost:8000/api/api_pendidikan/” menggunakan method POST
+kemudian beri inputan key dan value berupa nama, tingkatan, tahun_masuk, dan tahun
+keluar lalu tekan Send dan akan didapatkan pesan bahwa data Pendidikan berhasil
+ditambahkan.
+3.
+
+-- 189 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+180
+4. Masukkan url “localhost:8000/api/api_pendidikan/2” menggunakan method GET
+kemudian tekan Send dan akan didapatkan data Pendidikan yang diinginkan.
+5. Menambahkan beberapa sintak pada ApiPendidikanController.php seperti berikut
+ini.
+
+-- 190 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+181
+6. Masukkan url “localhost:8000/api/api_pendidikan/2” menggunakan method
+PUT kemudian beri inputan key dan value berupa nama, tingkatan, tahun_masuk,
+dan tahun keluar lalu tekan Send dan akan didapatkan pesan bahwa data Pendidikan
+berubah
+
+-- 191 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+182
+7. Masukkan url “localhost:8000/api/api_pendidikan/2” menggunakan method
+DELETE lalu tekan Send dan akan didapatkan pesan bahwa data Pendidikan dihapus.
+
+-- 192 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+183
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan API (Application
+Programming Interface)
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan API
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait penerapan API yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 193 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+184
+Literasi Sumber referensi terkait penerapan API dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait penerapan API sesuai dengan permasalahan
+yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait penerapan API dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait penerapan API
+20%
+Total 100%
+
+-- 194 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+185
+ACARA 23-26. Presentasi Progress Project Workshop
+Pokok Bahasan : Presentasi Progress Project Workshop
+Acara Praktikum/Praktik : Minggu 13-14/1-2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 8*170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Version Control
+GitHub, Framework Laravel dan Rest API pada Implementasi Project
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+
+-- 195 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+186
+lunak yang terbaru
+dengan yang existing
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan dalam menjelaskan version Control Github
+2. Ketepatan dalam menjelaskan Framework Laravel
+3. Ketepatan dalam menjelaskan Rest API
+d. Dasar Teori
+-
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+1. Presentasikan hasil implementasi Version Control GitHub, Framework Laravel dan
+Rest API pada project Sistem Informasi berbasis Web Framework.
+g. Hasil dan Pembahasan
+-
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Version Control
+GitHub, Framework Laravel dan Rest API pada Implementasi Project
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan version control github,
+framework laravel dan rest api pada implementasi
+project
+10%
+
+-- 196 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+187
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait penerapan version control github, framework
+laravel dan rest api pada implementasi project dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait penerapan version control
+github, framework laravel dan rest api pada
+implementasi project dalam mengimplementasikan
+studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait penerapan version control github, framework
+laravel dan rest api pada implementasi project sesuai
+dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait penerapan version control github, framework
+laravel dan rest api pada implementasi project dalam
+bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait penerapan version
+control github, framework laravel dan rest api pada
+implementasi project
+20%
+Total 100%
+
+-- 197 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+188
+ACARA 27-28. Pengujian Project dan Pembuatan Manual Book
+Pokok Bahasan : Pengujian Project dan Pembuatan Manual Book
+Acara Praktikum/Praktik : Minggu 15/1-2
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 4*170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu melakukan pengujian aplikasi sistem informasi web
+framework
+2. Mahasiswa mampu membuat manual book dari aplikasi sistem informasi web
+framework
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+
+-- 198 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+189
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan melakukan pengujian aplikasi
+2. Ketepatan membuat manual book
+d. Dasar Teori
+1. Pengujian Aplikasi
+Software testing adalah elemen kritis dari jaminan kualitas perangkat lunak dan
+merepresentasikan kajian pokok dari spesifikasi, desain, dan pengkodean.
+Pentingnya melakukan software testing dan implikasinya yang mengacu pada
+kualitas perangkat lunak tidak dapat terlalu ditekan karena melibatkan sederetan
+aktivitas produksi di mana peluang terjadinya kesalahan manusia sangat besar
+dan arena ketidak mampuan manusia untuk melakukan dan berkomunikasi
+dengan sempurna maka pengembangan perangkat lunak diiringi dengan aktivitas
+jaminan kualitas.
+Sejumlah aturan yang berfungsi sebagai sasaran pengujian pada perangkat lunak
+adalah:
+a. Pengujian adalah proses eksekusi suatu program dengan maksud
+menemukan kesalahan.
+b. Test case yang baik adalah test case yang memiliki probabilitas tinggi
+untuk menemukan kesalahan yang belum pernah ditemukan sebelumnya.
+c. Pengujian yang sukses adalah pengujian yang mengungkap semua
+kesalahan yang belum pernah ditemukan sebelumnya.
+Sasaran utama pengujian adalah untuk mendapatkan serangkaian pengujian
+yang memiliki kemungkinan tertinggi di dalam pengungkapan kesalahan pada
+perangkat lunak. Untuk mencapai sasaran tersebut, digunakan 4 kategori yang
+berbeda dari teknik desain test case:
+1) Pengujian white-box berfokus pada struktur control program. Test case
+dilakukan untuk memastikan bahwa semua statemen pada program telah
+dieksekusi paling tidak satu kali selama pengujian dan bahwa semua
+kondisi logis telah diuji. Pengujian basic path, teknik pengujian white-box,
+menggunakan grafik (matriks grafiks) untuk melakukan serangkaian
+
+-- 199 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+190
+pengujian yang independent secara linear yang akan memastikan
+cakupan.
+2) Teknik pengujian black-box berfokus pada domain informasi dari
+perangkat lunak, dengan melakukan test case dengan menpartisi domain
+input dari suatu program dengan cara yang memberikan cakupan
+pengujian yang mendalam.
+3) Integrasi Top-Down adalah pendekatan incremental dengan
+menggerakkan ke bawah melalui hirarki control, dimulai dengan control
+utama. Strategi intergrasi top-down memeriksa control mayor atau
+keputusan pada saat awal di dalam proses pengujian.
+4) Pengujian Integrasi Bottom-up memulai konstruksi dan pengujian dengan
+modul atomic (modul pada tingkat paling rendah pada struktur
+program). Karena modul diintegrasikan dari bawah keatas, maka
+pemrosesan yang diperlukan untuk modul subordinate ke suatu tingkat
+yang diberikan akan selalu tersedia dan kebutuhan akan stub dapat
+dieliminasi.
+2. Manual Book
+Manual Book adalah buku yang berisikan penjabaran panduan penggunaan, fitur,
+perawatan, penyelesaian masalah yang timbul, serta panduan lainnya yang
+penting untuk diketahui sebelum menggunakan produk. Pada setiap produk yang
+Anda beli pastinya memiliki tata cara penggunaan yang berbeda dan hal apa saja
+yang diperbolehkan serta dilarang. Walaupun hal tersebut sederhana, namun
+kebanyakan orang akan menyesal karena produk yang digunakan rusak karena
+ketidaktahuan penggunaan dan perawat an produk yang baik dan benar. Maka
+dari itu sebaiknya luangkan waktu sejenak untuk membaca Manual Book produk
+yang Anda gunakan.
+Berikut ini beberapa penjelasan mengenai Fungsi dari Manual Book dan
+keuntungan yang bisa memberikan pencerahan untuk Anda mengapa penting
+membaca Manual Book:
+1) Cara Menggunakan Produk Atau Barang
+Biasanya dari beberapa orang tidak suka membaca Manual Book karena
+dianggap sangat membosankan. Padahal di dalam Manual Book dijelaskan
+dengan detail cara mengoperasikan sebuah produk. Dimulai saat Anda mulai
+menyalakan dan proses penjelasan setiap dari tombol yang ada di produk
+tersebut. Tentu saja setiap penjelasan dari tombol ini akan dilengkapi dengan
+gambar sehingga akan sangat mudah untuk Anda membaca dengan jelas
+sehingga sebagai pembaca Anda juga bisa melihat dan membandingkan fitur
+atau tombol yang ada secara langsung. Contohnya bila Anda membeli
+
+-- 200 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+191
+kendaraan bermotor baru, maka Anda akan mendapatkan Buku Petunjuk
+Pemilik. Di buku tersebut akan ada banyak sekali penjabaran penting yang
+disusun berkelompok di daftar isi. Salah satunya adalah cara menggunakan
+fitur yang ada di motor Anda. Seperti sekarang ini telah banyak motor yang
+mulai menggunakan Smart Key System atau biasa disebut Keyless. Bila Anda
+awam dalam penggunaan Keyless, maka penting bagi Anda membaca setiap
+daftar isi mengenai Smart Key. Umumnya akan dijelaskan pemahaman Smart
+Key, jarak kerja, penanganan, mengganti baterai dan lainya. Karena setiap
+merk kendaraan bermotor memiliki fitur Smart Key System yang berbeda-
+beda, maka penting bagi Anda yang pernah memakai Keyless untuk tetap
+membacanya. Disinilah salah satu fungsi yang sangat penting dari Manual
+Book.
+2) Cara Perawatan Produk
+Untuk setiap alat elektronik sendiri memiliki perawatan yang sangat berbeda
+dan cara untuk perawatannya juga sangat sudah jelas ada di dalam Manual
+book. Dimulai dari bagaimana cara Anda menyimpan produk hingga hal yang
+sangat perlu Anda hindari saat Anda menggunakan produk ini. Jika Anda
+membaca Manual book, maka Anda dapat mengetahui cara menjaga produk
+atau barang ini sehingga tetap awet dan harga jualnya tidak akan turun
+secara drastis.
+3) Mengetahui Kelebihan Dari Produk
+Setiap produk elektronik sendiri sebenarnya memiliki banyak keunggulan
+yang mana semua ini dijelaskan singkat di Box kemasan. Untuk lebih jelasnya
+biasanya kelebihan dan manfaat dari produk tersebut akan dijabarkan di
+dalam Manual Book. Selain itu terkadang ada sebuah peringatan yang
+diselipkan agar Anda tidak melakukan kesalahan saat menggunakan produk
+ini. Dan Anda bisa mengikuti aturan pemakaian produk dengan baik sehingga
+akan terhindar dari kerusakan yang fatal sehingga produk tidak akan rusak.
+4) Instruksi Keselamatan
+Manual book harus memuat informasi petunjuk langkah demi langkah dan
+informasi konseptual yang dibutuhkan pengguna untuk pengoperasiannya.
+Terutama bagi produk yang ditaruh di rumah atau di tempat kerja. Perlu
+diberikan informasi dan peringatan terhadap peggunaan, ini untuk alasan
+keamanan dan keselamatan terhadap pengguna dan tempat sekitarnya
+secara keseluruhan.
+5) Instruksi Instalasi
+Supaya lebih mudah dalam pengiriman, sering produk dikirim dalam bagian-
+bagian terpisah dan harus dipasang sendiri. Untuk alasan itu, perlu intruksi
+
+-- 201 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+192
+instalasi supaya pelanggan dapat memasangnya dengan benar. Manual book
+memberikan informasi dan petunjuk yang diperlukan untuk instalasi produk.
+Mencakup informasi tertulis dan gambar ilustrasi untuk membantu pengguna
+dalam menyelesaikan tugas yang terkait dengan produk.
+6) Identifikasi Masalah
+Manual book membantu mengatasi masalah pelanggan hanya dengan
+memberi tahu cara untuk memahami dan mengidentifikasi masalah teknis
+yang sering terjadi sendiri. Pada saat yang sama, manual book membuat
+pelanggan merasa dihargai dan merasa terbantu untuk mengatasi masalah
+produk tersebut.
+7) Instruksi Pengaturan
+Manual pengguna yang baik harus menjawab apa dan bagaimana terkait
+penggunaan produk. Harus berisi informasi tentang apa yang terjadi jika
+suatu pekerjaan tidak dilakukan dengan benar. Dalam beberapa kasus, suatu
+produk dapat ditujukan untuk digunakan oleh berbagai pengguna. Misalnya
+pemasang, operator, dan teknisi. Setiap jenis pengguna tersebut
+memerlukan pendekatan yang berbeda sesuai pekerjaan yang dilakukan.
+Oleh karena itu, informasi pengaturan bagi masing-masing pengguna pun
+harus disesuaikan.
+8) Lokasi Pusat Layanan
+Bila masalah yang terjadi sangat rumit, maka memerlukan perbaikan oleh
+teknisi resmi pabrik. Oleh karena itu, hal ini sering dicantumkan oleh
+perusahaan-perusahaan yang sudah memiliki pendukung teknisi di setiap
+wilayah.
+9) Spesifikasi Umum
+Produk Spesifikasi umum yang dimiliki produk biasanya dicantumkan. Sering
+juga memberikan detail fungsi setiap fitur yang dimiliki.
+10) Informasi Garansi
+Garansi adalah surat keterangan produk bila pihak produsen menjamin
+produk dalam jangka waktu tertentu. Bila produk memilikinya, biasanya
+disediakan dalam lembar terpisah.
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+
+-- 202 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+193
+6. Pulpen
+f. Prosedur Kerja
+1. Buatlah dokumentasi pengujian dari aplikasi sistem informasi berbasis web
+framework menggunakan pengujian yang sudah diajarkan pada workshop
+kualitas perangkat lunak
+2. Buatlah dokumen manual book dari aplikasi sistem informasi berbasis web
+framework
+g. Hasil dan Pembahasan
+Kumpulkan dokumen pengujian dan manual book tersebut dengan format .pdf ke
+google drive masing-masing kemudian link google drive dapat diupload ke
+http://jti.polije.ac.id/elearning
+h. Kesimpulan
+1. Mahasiswa mampu melakukan pengujian aplikasi sistem informasi web
+framework
+2. Mahasiswa mampu membuat manual book dari aplikasi sistem informasi web
+framework
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilai
+an
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan melakukan pengujian aplikasi serta membuat
+manual book
+10%
+Kecakapan
+Pembelajar
+an
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait melakukan pengujian aplikasi serta membuat
+manual book yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Literasi Sumber referensi terkait melakukan pengujian aplikasi
+serta membuat manual book dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait melakukan pengujian aplikasi serta membuat
+manual book sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait melakukan pengujian aplikasi serta membuat
+manual book dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan
+baik antar kelompok serta mampu menjawab
+pertanyaan atau sanggahan terkait melakukan
+pengujian aplikasi serta membuat manual book
+20%
+
+-- 203 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+194
+Total 100%
+
+-- 204 of 204 --
+

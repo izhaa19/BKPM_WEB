@@ -1,0 +1,230 @@
+﻿ACARA 17. Session dan Request
+Pokok Bahasan : Session fan Request
+Acara Praktikum/Praktik : Minggu 10/1
+Tempat : Daring/Luring Politeknik Negeri Jember
+Alokasi Waktu : 2 x 170 menit
+a. Capaian Pembelajaran Mata Kuliah (CPMK)
+1. Mahasiswa mampu memahami dan mengimplementasikan Session
+2. Mahasiswa mampu memahami dan mengimplementasikan Request
+3. Mahasiswa mampu memahami dan mengimplementasikan Validation Form
+4. Mahasiswa mampu memahami dan mengimplementasikan Error Handling
+b. Penilaian Bertahap BNSP (Skill Passport)
+Nama Skema Sertifikasi: Pengembang Web/Web Developer (SKM-496-028)
+No Kode Unit Nama Unit Kompetensi Elemen Kompetensi
+1 J.620100.036.01 Melaksanakan pengujian kode
+program secara statis
+• Mempersiapkan
+dokumentasi peralatan
+dan lingkungan
+pengujian statis
+• Membuat program
+driver test/stub
+• Melaksanakan
+pengujian
+• Mengukur aplikasi
+ketika stress test
+dijalankan
+• Menganalisis data
+pengujian
+• Melaporkan
+dokumentasi pengujian
+2 J.620100.044.01 Menerapkan Alert Notification Jika
+Aplikasi Bermasalah
+• Analisis permasalahan
+yang memerlukan
+tindakan cepat
+• Menentukan
+mekanisme notification
+sewaktu timbul suatu
+permasalahan
+• Menjalankan
+mekanisme graceful
+failure jika terjadi
+permasalahan
+3 J.620100.045.01 Melakukan Pemantauan Resource
+yang Digunakan Aplikasi
+• Analisis resources yang
+kritikal yang diperlukan
+aplikasi
+• Membuat modul
+visualisasi penggunaan
+resources
+
+-- 143 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+134
+4 J.620100.047.01 Melakukan Pembaharuan
+Perangkat Lunak
+• Menganalisis
+diferensiasi perangkat
+lunak yang terbaru
+dengan yang existing
+• Membuat pogram
+perangkat lunak
+penambahan
+diferensiasi
+c. Indikator Penilaian
+1. Ketepatan dalam membuat Session
+2. Ketepatan dalam membuat Request
+3. Ketepatan dalam membuat Validation Form
+4. Ketepatan dalam membuat Error Handling
+d. Dasar Teori
+Seperti yang sudah kita ketahui tentang session pada saat kita belajar PHP dasar dulu.
+Session merupakan data yang bersifat sementara. data session di simpan pada server.
+salah satu contoh penggunaan session yang pasti sudah umum adalah untuk membuat
+proses login dan pengecekan login.
+Kali ini kita akan belajar cara membuat session dengan laravel, menghapus
+session, dan menampilkan isi session.
+1. Membuat Session
+● Membuat controller SessionController
+
+-- 144 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+135
+● Buat route create session
+● Buat function create dengan kode session berikut.
+• Jalankan http://127.0.0.1:8000/session/create dan keluar pesan session
+ditambahkan.
+2. Menampilkan Session
+• Buat route show session
+
+-- 145 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+136
+• Buat function show dengan kode session berikut.
+• Jalankan http://127.0.0.1:8000/session/show dan nama session yang
+ditambahkan sebelumnya.
+3. Menghapus Session
+● Buat route delete session
+● Buat function delete dengan kode delete session berikut.
+
+-- 146 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+137
+● Jalankan http://127.0.0.1:8000/session/delete dan nama session yang
+dihapuskan dari session nama.
+Jika sebelumnya saat kita belajar PHP, ada yang namanya GET dan POST untuk menerima
+atau menangkap data. Maka di Laravel juga sama. Ada istilah yang di sebut dengan
+request pada laravel. maksud nya juga sama, ada proses menerima atau menangkap data
+dari inputan POST, dan ada juga jenis proses penengkapan dari URL.
+1. Menangkap Data Melalui URI
+● Parameter Variable
+Dan buat route berikut pada route laravel (web.php).
+Jadi di sini kita membuat route baru, yaitu pada parameter pertama kita buat
+dengan "pegawai" dan parameter kedua kita menangkap datanya dengan
+menuliskan syntax "{nama}" untuk penamaan nya bebas teman-teman bisa
+menyesuaikan sendiri.
+Jadi pada saat kita mengakses 127.0.0.1:8000/pegawai/blablabla, maka akan
+dijalankan method index pada controller PegawaiController. Jadi untuk menangkap
+data dari route tadi ( {nama} ), tinggal kita tangkap di method dengan menuliskan
+variabel nama dalam parameter method nya (index).
+
+-- 147 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+138
+Jalankan php artisan serve dan buka url 127.0.0.1:8000/pegawai/polije di browser.
+● Segment Variable
+Ubah function index dengan kode berikut:
+
+-- 148 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+139
+Kemudian buka url 127.0.0.1:8000/pegawai/polije maka akan menampilkan
+"polije". variable dari segment ke 2, sedangkan segment ke 1 akan menampilkan
+"pegawai".
+2. Menangkap Data Melalui Inputan
+Setelah kita belajar cara menangkap data dari url di sub judul sebelumnya, sekarang kita
+akan belajar menangkap data yang dikirimkan dari form input menggunakan form method
+post dan get. Buatlah route untuk Formulir.
+Kita menggunakan method Route::post pada route "formulir/proses" ini kita akan
+menangkap data post dari form. Kemudian tambahkan function formulir dan proses pada
+controller PegawaiController.
+● Buatlah View dengan dua input dan satu button, berikut contoh kode html View.
+
+-- 149 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+140
+● Jalankan 127.0.0.1:8000/formulir di browser dan masukkan isian pada input
+● Setelah menekan tombol Simpan maka akan tampil hasil dari Input
+
+-- 150 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+141
+e. Alat dan Bahan
+1. Client Server: Xampp
+2. Text Editor: Visual Code/Sublime Text 3
+3. Management Storage: Git dan Github
+4. Tools Dependency Manager Multiplatform: Composer
+5. Kertas A4 / Folio Bergaris
+6. Pulpen
+f. Prosedur Kerja
+-
+g. Hasil dan Pembahasan
+h. Kesimpulan
+1. Mahasiswa mampu memahami dan mengimplementasikan Session
+2. Mahasiswa mampu memahami dan mengimplementasikan Request
+3. Mahasiswa mampu memahami dan mengimplementasikan Validation Form
+4. Mahasiswa mampu memahami dan mengimplementasikan Error Handling
+i. Rubrik Penilaian
+Item
+Penilaian
+Kriteria Penilaian Bobot
+Penilai
+an
+Penilaia
+n
+Keaktifan Aktif berpartisipasi pada diskusi kelompok dalam
+pemecahan studi kasus dan memberikan solusi terbaik
+dengan menerapkan session, request, validation form dan
+error handling
+10%
+Kecakapan
+Pembelajaran
+Mengaplikasikan pengetahuan yang sudah didapatkan
+terkait menerapkan session, request, validation form dan
+error handling yang sudah didapatkan dengan
+mengidentifikasi permasalahan dari studi kasus dan
+mempertimbangkan kerumitan yang ada
+20%
+Format Laporan
+• Kertas A4
+• Format *.pdf
+• Struktur Laporan: Cover, Pendahuluan, Hasil Praktik,
+Kesimpulan dan Daftar Pustaka
+• Berikan Identitas Diri: NIM, Nama, Golongan, Tugas Minggu
+Ke-X
+• Penamaan File: ACARA-X_GOL_NIM_NAMA.pdf
+**Contoh: **ACARA-1_A_E1234356_RADITYA.pdf
+Kumpulkan pada http://jti.polije.ac.id/elearning/
+
+-- 151 of 204 --
+
+BKPM - WORKSHOP SISTEM INFORMASI WEB FRAMEWORK
+142
+Literasi Sumber referensi terkait menerapkan session, request,
+validation form dan error handling dalam
+mengimplementasikan studi kasus
+10%
+Solusi Rekomendasi solusi dalam memecahkan studi kasus
+terkait menerapkan session, request, validation form dan
+error handling sesuai dengan permasalahan yang ada
+20%
+Laporan Menyajikan informasi yang runtut, lengkap dan jelas
+terkait menerapkan session, request, validation form dan
+error handling dalam bentuk laporan
+20%
+Presentasi Menguasai materi presentasi dan berdiskusi dengan baik
+antar kelompok serta mampu menjawab pertanyaan atau
+sanggahan terkait menerapkan session, request,
+validation form dan error handling
+20%
+Total 100%
+
